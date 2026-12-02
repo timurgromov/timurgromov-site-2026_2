@@ -1,4 +1,6 @@
+import { strict as assert } from 'node:assert';
 import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 
 const metrika = await readFile(new URL('../src/site/metrika.ts', import.meta.url), 'utf8');
 const index = await readFile(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
@@ -38,6 +40,65 @@ for (const marker of ['utm_source=telegram', 'utm_medium=messenger', 'utm_campai
 }
 if (!telegramInbound.includes('define:vars={{ basePath }}') || telegramInbound.includes('JSON.stringify(basePath)')) {
   throw new Error('Telegram inbound redirect must emit its Astro base path into the browser script');
+}
+
+if (process.argv.includes('--built')) {
+  const homepage = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const tracking = [...homepage.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1]).find((script) => script.includes('window.tgAttributedMessengerUrl'));
+  assert.ok(tracking, 'the built homepage must include the messenger attribution script');
+
+  const callbacks = [];
+  const timers = [];
+  const requests = [];
+  const storage = () => ({ getItem: () => '', setItem: () => {} });
+  const location = new URL('https://timurgromov.ru/');
+  const window = {
+    location, localStorage: storage(), sessionStorage: storage(), crypto: globalThis.crypto,
+    setTimeout: (callback) => timers.push(callback),
+    addEventListener: () => {},
+    ym: (_counterId, event, callback) => {
+      if (event === 'getClientID') callbacks.push(callback);
+    },
+  };
+  class MessengerLink {
+    closest() { return this; }
+  }
+  const documentEvents = new Map();
+  const document = {
+    readyState: 'loading', referrer: '', createElement: () => ({}),
+    addEventListener: (type, callback) => documentEvents.set(type, callback),
+  };
+  const payload = 'yd_test_ClientId_appears_later';
+  const destination = 'https://max.ru/example_bot?start=' + payload;
+  runInNewContext(tracking, {
+    window, document, URL, URLSearchParams, AbortSignal, Element: MessengerLink,
+    fetch: async (url, options) => {
+      requests.push({ url, body: JSON.parse(options.body), keepalive: options.keepalive });
+      return { ok: true, json: async () => ({ start_payload: payload, destination_url: destination }) };
+    },
+  });
+
+  const pendingLink = window.tgAttributedMessengerUrl(
+    'max', 'site_meeting_timurgromov__home__inline_consultation', 'site_meeting_after_prices',
+  );
+  assert.equal(callbacks.length, 1);
+  timers.shift()();
+  assert.equal(await pendingLink, destination);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].body.client_id, null);
+  assert.equal(requests[0].body.cta_code, 'site_meeting_after_prices');
+
+  documentEvents.get('click')({ target: new MessengerLink() });
+  assert.equal(callbacks.length, 2, 'the real click retries after the prefetch timed out');
+  callbacks.shift()('123456789012345678');
+  callbacks.shift()('123456789012345678');
+  await Promise.resolve();
+  assert.equal(requests.length, 2);
+  assert.ok(requests[1].url.endsWith('/metrika-attribution/client-id'));
+  assert.deepEqual(requests[1].body, { start_payload: payload, client_id: '123456789012345678' });
+  assert.equal(requests[1].keepalive, true);
+  console.log('Built homepage: a late Metrika ClientID updates the original MAX token');
 }
 
 console.log('Direct attribution contract: OK');

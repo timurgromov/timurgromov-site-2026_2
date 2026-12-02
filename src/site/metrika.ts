@@ -81,7 +81,13 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
       }
     }
 
+    var observedClientId = '';
+    var resolveObservedClientId;
+    var observedClientIdReady = new Promise(function(resolve){ resolveObservedClientId = resolve; });
+    var pendingClientIdRefresh = new Set();
+
     function getClientId(){
+      if (observedClientId) return Promise.resolve(observedClientId);
       if (clientIdPromise) return clientIdPromise;
       clientIdPromise = new Promise(function(resolve){
         var settled = false;
@@ -92,15 +98,24 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
         };
         try {
           if (typeof window.ym === 'function') {
-            window.ym(${yandexMetrikaId}, 'getClientID', finish);
+            window.ym(${yandexMetrikaId}, 'getClientID', function(value){
+              var clientId = String(value || '').trim();
+              if (!/^[0-9]{1,80}$/.test(clientId)) {
+                finish('');
+                return;
+              }
+              observedClientId = clientId;
+              patchFirstTouchClientId(clientId);
+              resolveObservedClientId(clientId);
+              finish(clientId);
+            });
           }
         } catch (_error) {
           finish('');
         }
         window.setTimeout(function(){ finish(''); }, 2500);
       }).then(function(value){
-        if (value) patchFirstTouchClientId(value);
-        else clientIdPromise = null;
+        if (!value) clientIdPromise = null;
         return value;
       });
       return clientIdPromise;
@@ -289,11 +304,13 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
       var promiseKey = [data.provider, data.parameter, data.source, ctaCode].join(':');
       if (!promiseBySource[promiseKey]) {
         var visitKey = getVisitKey();
+        var registrationClientId = '';
         if (String(ctaCode).indexOf('package:') === 0) {
           if (!quoteVisitKeys[promiseKey]) quoteVisitKeys[promiseKey] = visitKey + '_' + randomVisitKey().slice(0, 24);
           visitKey = quoteVisitKeys[promiseKey];
         }
         promiseBySource[promiseKey] = getClientId().then(function(clientId){
+          registrationClientId = observedClientId || clientId;
           var tracking = getTrackingParams();
           var context = getAcquisitionContext();
           var touch = getFirstTouch();
@@ -307,7 +324,7 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
               source_code: data.source,
               provider: data.provider,
               mode: data.parameter,
-              client_id: clientId || null,
+              client_id: registrationClientId || null,
               yclid: yclid || null,
               campaign_params: Object.assign({}, tracking.campaign, {
                 entry_channel: context.channel || 'direct',
@@ -335,6 +352,20 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
             ? destinationHost === 't.me' || destinationHost.endsWith('.t.me')
             : destinationHost === 'max.ru' || destinationHost.endsWith('.max.ru');
           if (!validDestination) throw new Error('Invalid attribution destination');
+          if (!registrationClientId && !pendingClientIdRefresh.has(payload.start_payload)) {
+            // Keep the link usable while the counter loads. The same token
+            // can receive its ID even after the messenger has been opened.
+            pendingClientIdRefresh.add(payload.start_payload);
+            observedClientIdReady.then(function(value){
+              return fetch(endpoint + '/client-id', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ start_payload: payload.start_payload, client_id: value }),
+                credentials: 'omit',
+                keepalive: true
+              });
+            }).catch(function(){});
+          }
           return destination;
         }).catch(function(error){
           delete promiseBySource[promiseKey];
@@ -386,6 +417,13 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
     function bindMessengerLinks(){
       Array.prototype.forEach.call(document.querySelectorAll('a[href]'), bindAnchor);
     }
+
+    document.addEventListener('click', function(event){
+      if (!observedClientId && event.target instanceof Element &&
+          event.target.closest('a[data-metrika-attribution-bound], a[data-messenger-source]')) {
+        getClientId();
+      }
+    }, true);
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMessengerLinks);
     else bindMessengerLinks();
