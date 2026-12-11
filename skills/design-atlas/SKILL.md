@@ -5,7 +5,7 @@ description: Explore two rendered visual directions for a new website, landing p
 
 # Design Atlas
 
-Version: 0.3.0
+Version: 0.4.0
 
 Turn reference material into a small, explicit design decision — not a collage
 of fashionable components. Use after `product-design-ux` and before
@@ -42,6 +42,36 @@ Never pass private screens, customer data, secrets or an existing product's
 private design material to an external catalog. Never copy a branded interface
 wholesale.
 
+## Choose the look before building the page
+
+For a public site with an open direction, start with two or three real page
+references. Use one from the same business category and one with a useful
+approach to composition or photography. [Lapa Ninja](https://www.lapa.ninja/post/)
+is a starting point for whole pages. Use 21st when looking for a specific
+component. Stop exploring once you can name what each reference contributes.
+
+Build only the first screen and the transition into the next section for each
+exploratory preview. Use the same real headline, CTA and representative assets.
+For each direction decide:
+
+- **Composition.** Set one focal point and establish the order of the offer,
+  evidence and primary action. Give mobile its own arrangement.
+- **Type.** Pick the heading and body roles on the actual copy. Check
+  Cyrillic glyphs, numerals and mobile line breaks for Russian sites.
+- **Color.** Assign background, text, muted text, action and action text.
+  Check the used foreground/background pairs, including text on images,
+  against WCAG AA. Compare the palette with the actual photography.
+- **Imagery.** Decide whether the visual lead is a portrait, a product view,
+  a scene or typography. Prefer existing brand assets or original imagery with
+  a specified subject and crop. Keep loading and hover effects out of the
+  preview unless they matter to the idea.
+
+Before showing the previews, compare both at mobile and desktop widths. Keep
+the variation that makes the offer and action clearest while giving the brand a
+recognizable visual idea. If the differences amount to a color swap, revise the
+weaker preview once. Save the selected fonts, color roles and photo treatment
+with the direction so later pages can reuse them.
+
 ## Direction record
 
 Record the chosen direction in the project's UX/design document in at most one
@@ -73,5 +103,5 @@ production paths.
 
 `ui-ux-pro-max` turns the selected evidence into a coherent direction;
 `frontend-design` implements it; `web-interface-guidelines`, responsive QA and
-`web-ui-verify` prove the rendered result. A catalog search or screenshot is
-not visual acceptance.
+`web-ui-verify` prove the rendered result. For important screens, follow the existing Impeccable detector pass after
+manual review. Verify its findings in the rendered page.
