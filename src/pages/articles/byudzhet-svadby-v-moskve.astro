@@ -7,6 +7,17 @@ import { renderExpertConversionContour } from "../../site/expert-conversion";
 import { renderConsultationContactPopup } from "../../site/consultation-contact-popup";
 import { expertCtaSource, maxMeetingUrlFor, maxPlanUrlFor, telegramMeetingUrlFor, telegramPlanUrlFor } from "../../site/home-data";
 
+const estimateExample = [
+  ["Банкетное меню", "40 человек × 6 000 ₽", "240 000 ₽"],
+  ["Обслуживание", "10% от стоимости меню", "24 000 ₽"],
+  ["Аренда зала", "Фиксированная сумма за вечер", "60 000 ₽"],
+  ["Напитки", "По отдельной смете", "36 000 ₽"],
+  ["Команда", "Ведущий, DJ, фотограф и координатор", "230 000 ₽"],
+  ["Декор и цветы", "По согласованному списку", "70 000 ₽"],
+  ["Образы пары", "Одежда, макияж и укладка", "60 000 ₽"],
+  ["Торт и логистика", "Торт, доставка и транспорт", "36 000 ₽"],
+];
+
 const homeHref = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const articlesHref = `${homeHref}articles/`;
 const planHref = `${homeHref}articles/plan-podgotovki-k-svadbe/`;
@@ -253,6 +264,39 @@ const articleSchema = {
             реальными предложениями и договорённостями. Если нужного расхода нет в
             списке, добавьте собственный расход.
           </p>
+          <section class="budget-estimate" aria-labelledby="estimate-example">
+            <h3 id="estimate-example">Пример сметы на свадьбу на 40 человек</h3>
+            <p>
+              Представим свадебный ужин в ресторане на 40 человек, включая пару. Ниже —
+              учебный пример с условными суммами. Для своей сметы подставьте предложения
+              площадки и команды.
+            </p>
+            <table class="budget-estimate__table" aria-labelledby="estimate-example">
+              <thead>
+                <tr><th scope="col">Расход и расчёт</th><th scope="col">Сумма</th></tr>
+              </thead>
+              <tbody>
+                {estimateExample.map(([expense, calculation, amount]) => (
+                  <tr>
+                    <th scope="row">{expense}<span>{calculation}</span></th>
+                    <td>{amount}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Расходы по смете</th><td>756 000 ₽</td></tr>
+                <tr><th scope="row">Резерв<span>10% от расходов в этом примере</span></th><td>75 600 ₽</td></tr>
+                <tr><th scope="row">Итого с резервом</th><td>831 600 ₽</td></tr>
+              </tfoot>
+            </table>
+            <p>
+              Если гостей станет 45, меню подорожает на 30 000 ₽, а обслуживание — на
+              3 000 ₽. При прежних условиях по остальным строкам получится
+              <strong>867 900 ₽ с резервом</strong>. Перед пересчётом уточните у ресторана,
+              что входит в меню, с какой суммы считают сбор за обслуживание и меняется
+              ли аренда при новом числе гостей.
+            </p>
+          </section>
           <p>
             Возвращайтесь к расчёту после выбора площадки и каждого ключевого
             специалиста. Так изменения не теряются в переписках, а решение о
@@ -379,6 +423,34 @@ const articleSchema = {
   .budget-chapter ul { display: grid; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
   .budget-chapter li { position: relative; padding-left: 22px; }
   .budget-chapter li::before { position: absolute; top: 13px; left: 0; width: 9px; height: 1px; background: var(--accent); content: ""; }
+
+  .budget-estimate { margin: 30px 0; }
+  .budget-estimate h3 {
+    margin: 0 0 12px;
+    font: 600 clamp(26px, 3vw, 34px)/1.07 "Cormorant Garamond", "Instrument Serif", serif;
+  }
+  .budget-estimate__table {
+    width: 100%;
+    margin: 0 0 18px;
+    border-collapse: collapse;
+    color: var(--ink);
+    font-size: clamp(14px, 2vw, 16px);
+    line-height: 1.45;
+  }
+  .budget-estimate__table :is(th, td) {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--soft);
+    text-align: left;
+    vertical-align: top;
+  }
+  .budget-estimate__table :is(th, td):last-child {
+    padding-left: 12px;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .budget-estimate__table th span { display: block; color: var(--muted); font-weight: 400; }
+  .budget-estimate__table tfoot tr:last-child { font-weight: 700; }
 
   .budget-mid-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .82fr); gap: 34px; align-items: center; margin-top: 60px; padding: 38px; border-radius: 28px; background: #fffefa; box-shadow: 0 20px 48px rgba(36,29,25,.06); }
   .budget-mid-cta h2 { max-width: 690px; font-size: clamp(34px, 3.6vw, 48px); line-height: .98; }
