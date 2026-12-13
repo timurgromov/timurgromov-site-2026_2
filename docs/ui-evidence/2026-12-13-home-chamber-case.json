@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "change_id": "2026-12-13-home-chamber-case",
+  "change_kind": "homepage pricing supporting case",
+  "requested_visible_change": "Короткий свадебный кейс рядом с ценами и новое метаописание главной.",
+  "expected_visible_delta": "Фирменная компактная строка с названием камерного кейса и ссылкой на опубликованное видео.",
+  "attempt_number": 1,
+  "checked_after_last_edit": true,
+  "candidate_diff_sha256": "953a197736611c54e01b0316f74c6abe6bfdd6e405ab722ff73c1854f120ea8e",
+  "served_candidate": {
+    "url": "http://127.0.0.1:4386/#wedding-chamber-case-title",
+    "source_ref": "Astro preview на базе 467ccb4; просмотрено в Codex при 1280×720",
+    "fresh_reload": true
+  },
+  "target": {
+    "surface": "Главная /#price",
+    "state": "Базовые свадебные пакеты, закрытые таблицы цен",
+    "selector_or_slide_id": ".seasonal-pricing-case",
+    "action": "Прокрутить к концу калькулятора, сверить карточку и нажать «Смотреть видео»."
+  },
+  "must_remain_unchanged": [
+    "Три пакета, цены и расчёт по дате",
+    "Две таблицы цен",
+    "Канонический URL",
+    "Видео кейса"
+  ],
+  "required_viewports": [
+    "320x740",
+    "390x844",
+    "1280x720",
+    "1440x900"
+  ],
+  "observations": [
+    {
+      "viewport": "320x740",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Главная 467ccb4: три ценовых пакета и затем две таблицы. Видео Комо в разделе кейсов.",
+      "after_signature": "Камерная свадьба на озере Комо между калькулятором и двумя таблицами. Ссылка #popup:ozero-komo высотой 44 px.",
+      "observed_visible_result": "Кейс в штатной рамке рядом с ценами. Разметка и цены пакетов читаются. Ссылка открывает действующий попап Комо.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Главная 467ccb4: три ценовых пакета и затем две таблицы. Видео Комо в разделе кейсов.",
+      "after_signature": "Камерная свадьба на озере Комо между калькулятором и двумя таблицами. Ссылка #popup:ozero-komo высотой 44 px.",
+      "observed_visible_result": "Кейс в штатной рамке рядом с ценами. Разметка и цены пакетов читаются. Ссылка открывает действующий попап Комо.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1280x720",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Главная 467ccb4: три ценовых пакета и затем две таблицы. Видео Комо в разделе кейсов.",
+      "after_signature": "Камерная свадьба на озере Комо между калькулятором и двумя таблицами. Ссылка #popup:ozero-komo высотой 44 px.",
+      "observed_visible_result": "Кейс в штатной рамке рядом с ценами. Разметка и цены пакетов читаются. Ссылка открывает действующий попап Комо.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Главная 467ccb4: три ценовых пакета и затем две таблицы. Видео Комо в разделе кейсов.",
+      "after_signature": "Камерная свадьба на озере Комо между калькулятором и двумя таблицами. Ссылка #popup:ozero-komo высотой 44 px.",
+      "observed_visible_result": "Кейс в штатной рамке рядом с ценами. Разметка и цены пакетов читаются. Ссылка открывает действующий попап Комо.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    }
+  ]
+}
