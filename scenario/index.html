@@ -48,6 +48,89 @@
     var quoteVisitKeys = Object.create(null);
     var clientIdPromise = null;
     var trackingParams = null;
+    var weddingPricesPages = {"/articles/byudzhet-svadby-v-moskve/":"budget","/articles/plan-podgotovki-k-svadbe/":"plan","/scenario/":"scenario","/materials/":"webinar"};
+    var weddingPricesKey = 'tg_wedding_prices_from';
+    var weddingPricesJourney = readWeddingPricesJourney();
+
+    function weddingPage(url){
+      return Object.keys(weddingPricesPages).find(function(path){
+        return url.pathname.endsWith(path);
+      });
+    }
+
+    function readWeddingPricesJourney(){
+      var current = new URL(window.location.href);
+      var marker = current.searchParams.get('wedding_prices_from');
+      var landing = '';
+      if (marker && current.hash === '#price') {
+        var referrer = document.referrer && new URL(document.referrer);
+        var path = referrer && referrer.origin === current.origin && weddingPage(referrer);
+        if (path && weddingPricesPages[path] === marker) landing = marker;
+        current.searchParams.delete('wedding_prices_from');
+        window.history.replaceState(window.history.state, '', current);
+      }
+      var previous;
+      try {
+        if (landing) {
+          window.sessionStorage.setItem(weddingPricesKey, JSON.stringify({
+            page: landing, expiresAt: Date.now() + 30 * 60 * 1000
+          }));
+        }
+        previous = JSON.parse(window.sessionStorage.getItem(weddingPricesKey) || 'null');
+      } catch (_error) {}
+      return {
+        landing: landing,
+        recent: previous && previous.expiresAt > Date.now() && Object.values(weddingPricesPages).includes(previous.page)
+          ? previous.page : landing
+      };
+    }
+
+    function trackWeddingPrices(){
+      function goal(page, action){
+        window.ym(100295805, 'reachGoal', 'wedding_prices_' + page + '_' + action);
+      }
+
+      function whenVisible(element, callback){
+        if (!element || !window.IntersectionObserver) return;
+        function observe(){
+          if (document.visibilityState !== 'visible') return;
+          observer.observe(element);
+        }
+        var observer = new IntersectionObserver(function(entries){
+          if (document.visibilityState !== 'visible') {
+            observer.disconnect();
+            return;
+          }
+          if (entries.some(function(entry){ return entry.intersectionRatio >= 0.5; })) {
+            observer.disconnect();
+            document.removeEventListener('visibilitychange', observe);
+            callback();
+          }
+        }, { threshold: 0.5 });
+        document.addEventListener('visibilitychange', observe);
+        observe();
+      }
+
+      var button = document.querySelector('[data-wedding-prices]');
+      if (button) {
+        var source = button.dataset.weddingPrices;
+        whenVisible(button, function(){ goal(source, 'shown'); });
+        function followPrices(event){
+          if (event.defaultPrevented || event.button > 1) return;
+          var destination = new URL(button.href);
+          destination.searchParams.set('wedding_prices_from', source);
+          button.href = destination.toString();
+          goal(source, 'click');
+        }
+        button.addEventListener('click', followPrices);
+        button.addEventListener('auxclick', followPrices);
+      }
+      if (weddingPricesJourney.landing) {
+        whenVisible(document.querySelector('#wedding-pricing-title'), function(){
+          goal(weddingPricesJourney.landing, 'opened');
+        });
+      }
+    }
     var firstTouch = null;
     var firstTouchStorageKey = 'tg_first_touch_v1';
     var firstTouchTtlMs = 30 * 24 * 60 * 60 * 1000;
@@ -228,7 +311,8 @@
     }
 
     function getAcquisitionContext(){
-      return Object.assign({}, getFirstTouch().context || { channel: 'direct', landing_path: '/' });
+      return Object.assign({}, getFirstTouch().context || { channel: 'direct', landing_path: '/' },
+        weddingPricesJourney.recent ? { wedding_prices_from: weddingPricesJourney.recent } : {});
     }
 
     window.tgGetTrackingBundle = function(){
@@ -332,7 +416,7 @@
                 entry_engine: context.engine || '',
                 entry_referrer_host: context.referrer_host || '',
                 entry_landing_path: context.landing_path || '/'
-              }),
+              }, context.wedding_prices_from ? { entry_wedding_prices_from: context.wedding_prices_from } : {}),
               landing_url: touch.landing_url || window.location.origin + (window.location.pathname || '/'),
               cta_code: ctaCode
             }),
@@ -424,13 +508,16 @@
       }
     }, true);
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMessengerLinks);
-    else bindMessengerLinks();
+    function bindSiteTracking(){
+      trackWeddingPrices();
+      bindMessengerLinks();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindSiteTracking);
+    else bindSiteTracking();
     window.addEventListener('load', bindMessengerLinks);
   }());
 </script> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://timurgromov.ru/"},{"@type":"ListItem","position":2,"name":"Статьи","item":"https://timurgromov.ru/articles/"},{"@type":"ListItem","position":3,"name":"Сценарий свадебного вечера","item":"https://timurgromov.ru/scenario/"}]}</script> <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Сценарий свадебного вечера","description":"Логика современного свадебного вечера: тайминг, ключевые блоки и ошибки, которые чаще всего ломают атмосферу.","mainEntityOfPage":"https://timurgromov.ru/scenario/","author":{"@type":"Person","name":"Тимур Громов","url":"https://timurgromov.ru/"},"publisher":{"@type":"Person","name":"Тимур Громов"},"image":"https://timurgromov.ru/images/scenario-hero-host-bw-source.jpg","about":["сценарий свадьбы","тайминг свадебного вечера","подготовка к свадьбе"],"inLanguage":"ru-RU"}</script> <link rel="stylesheet" href="/_astro/byudzhet-svadby-v-moskve.B71ltq9x.css">
 <link rel="stylesheet" href="/_astro/byudzhet-svadby-v-moskve.C4QIQ6h1.css">
-<link rel="stylesheet" href="/_astro/plan-podgotovki-k-svadbe.lB2Ukqzw.css">
 <link rel="stylesheet" href="/_astro/scenario.Dwvhbl81.css"></head> <body>   <main class="scenario-page" data-astro-cid-jfa4gbdv> <header class="tg-article-hero tg-article-hero--prominent-title" data-hero-height="screen"> <div class="tg-article-hero__media" aria-hidden="true"></div> <div class="tg-article-hero__overlay" aria-hidden="true"></div> <div class="tg-article-shell tg-article-hero__shell"> <div class="tg-article-hero__kicker"> <a class="tg-article-hero__back" href="/">timurgromov.ru</a> <p class="tg-article-eyebrow">Авторский материал — <span>Тимур Громов</span></p> </div> <div class="tg-article-hero__content"> <div class="tg-article-hero__title"><h1 data-astro-cid-jfa4gbdv>Свадебный <em data-astro-cid-jfa4gbdv>сценарий</em></h1></div> <p class="tg-article-hero__lead"> 
 Почему сильный свадебный вечер строится не вокруг конкурсов, а вокруг
           состояния гостей, понятного тайминга и правильной последовательности
@@ -496,7 +583,49 @@ Welcome — это не просто время ожидания, а базов�
               виде, с укладкой, макияжем, цветами и первым настроением вечера.
               Если всё пойдёт быстрее, начать раньше проще, чем потом искать
               время, которого не оказалось в расписании.
-</p> </aside> </div> </section> <section class="scenario-timeblock" data-astro-cid-jfa4gbdv> <div class="scenario-timeblock__meta" data-astro-cid-jfa4gbdv> <div class="scenario-timeblock__time" data-astro-cid-jfa4gbdv>16:40 — 17:20</div> <h2 data-astro-cid-jfa4gbdv>Церемония, поздравления и фотографии</h2> </div> <div class="scenario-prose" data-astro-cid-jfa4gbdv> <p data-astro-cid-jfa4gbdv>
+</p> </aside> </div> </section> <aside class="expert-conversion wedding-prices-cta" aria-labelledby="wedding-prices-scenario-title">
+    <div class="tg-plan-cta tg-plan-cta--expert">
+      <div class="tg-plan-cta__inner">
+        <div class="tg-plan-cta__content">
+          <h2 id="wedding-prices-scenario-title">Ведущий и DJ<br>на вашу свадьбу</h2>
+          <p class="tg-plan-cta__text">Состав программ и цены по датам.</p>
+          <div class="tg-plan-cta__actions">
+            <a class="tg-tilda-cta tg-plan-cta__button tg-plan-cta__button--primary" href="/#price" data-wedding-prices="scenario"><span class="tg-tilda-cta__plate" aria-hidden="true"></span>
+  <span class="tg-tilda-cta__arrow-box" aria-hidden="true"></span>
+  <span class="tg-tilda-cta__label" data-tilda-cta-label>Посмотреть цены и форматы</span>
+  <span class="tg-tilda-cta__icon" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <picture class="tg-plan-cta__photo" style="--tg-home-photo-mask:url('/images/tild3134-3130-4739-b462-666632633730______3iiwa_mnwni_1_2_.png')">
+          <source srcset="/images/timur-wedding-prices-portrait.avif" type="image/avif">
+          <img src="/images/timur-wedding-prices-portrait.webp" alt="Тимур Громов с микрофоном" width="900" height="1350" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+  </aside>
+  <style>
+    .wedding-prices-cta.expert-conversion{box-sizing:border-box;margin:24px 0 0;border-radius:28px;box-shadow:0 20px 48px rgba(36,29,25,.06);background:#fffefa;text-align:left}
+    .expert-conversion > .wedding-prices-cta{width:min(1080px,calc(100% - 48px));margin:32px auto 16px}
+    .wedding-prices-cta .tg-plan-cta--expert{margin:0;padding:32px 38px;background:transparent}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__inner{width:100%;gap:36px;grid-template-columns:minmax(0,1.05fr) minmax(0,.84fr)}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__actions{display:block;width:min(100%,365px);margin-top:22px}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-tilda-cta{--tg-cta-height:42px;--tg-cta-arrow-box:42px;--tg-cta-icon-size:14px;--tg-cta-font-size:14px}
+    .wedding-prices-cta .tg-plan-cta--expert h2{margin-bottom:12px;font-size:clamp(42px,4.2vw,54px)}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__text{font-size:18px}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-tilda-cta:focus-visible{outline:2px solid #9a3212;outline-offset:4px}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__photo img{object-position:50% 37.5%;filter:none}
+    @media(max-width:640px){
+      .expert-conversion > .wedding-prices-cta{width:calc(100% - 36px)}
+      .wedding-prices-cta .tg-plan-cta--expert{padding:22px 18px 24px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__inner{grid-template-columns:minmax(0,1fr);gap:20px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__photo{width:100%}
+      .wedding-prices-cta .tg-plan-cta--expert h2{font-size:39px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__text{font-size:16px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__actions{width:100%;margin-top:18px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-tilda-cta{--tg-cta-height:48px;--tg-cta-arrow-box:48px;--tg-cta-font-size:13px}
+      .wedding-prices-cta .tg-tilda-cta__label{padding-inline:6px;white-space:normal;text-align:center}
+    }
+  </style> <section class="scenario-timeblock" data-astro-cid-jfa4gbdv> <div class="scenario-timeblock__meta" data-astro-cid-jfa4gbdv> <div class="scenario-timeblock__time" data-astro-cid-jfa4gbdv>16:40 — 17:20</div> <h2 data-astro-cid-jfa4gbdv>Церемония, поздравления и фотографии</h2> </div> <div class="scenario-prose" data-astro-cid-jfa4gbdv> <p data-astro-cid-jfa4gbdv>
 Выездная церемония особенно хорошо работает, если официальный ЗАГС
             был в другой день или хочется сделать этот момент более личным.
 </p> <p data-astro-cid-jfa4gbdv>
@@ -541,13 +670,7 @@ Welcome — это не просто время ожидания, а базов�
             основная часть гостей уже собралась, молодожёны приехали и можно
             спокойно выделить время на поздравления и фотографии, пока все ещё
             выглядят свежо.
-</p> </div> </section> <!--
-  Canonical small CTA. Its split controls come literally from the same
-  tildaCtaLink/home CTA source as the large expert conversion island.
---><aside class="expert-materials-inline-cta" aria-label="Получить материалы для подготовки к свадьбе" data-astro-cid-wzucysma> <p data-astro-cid-wzucysma>Хотите собрать свой вечер по этой логике? В Telegram можно получить калькулятор, пример сценария и план подготовки.</p> <div class="expert-materials-inline-cta__actions" aria-label="Получить материалы" data-astro-cid-wzucysma> <a class="tg-tilda-cta expert-materials-inline-cta__button expert-materials-inline-cta__button--primary" href="https://calcul.timurgromov.ru/api/v1/site/messenger-start?provider=telegram&mode=start&payload=site_plan_timurgromov__scenario__mid_article" target="_blank" rel="noopener noreferrer nofollow" data-plan-source="site_plan_timurgromov__scenario__mid_article"><span class="tg-tilda-cta__plate" aria-hidden="true"></span>
-  <span class="tg-tilda-cta__arrow-box" aria-hidden="true"></span>
-  <span class="tg-tilda-cta__label" data-tilda-cta-label>Telegram</span>
-  <span class="tg-tilda-cta__icon" aria-hidden="true"></span></a> </div> </aside>  <section class="scenario-timeblock" data-astro-cid-jfa4gbdv> <div class="scenario-timeblock__meta" data-astro-cid-jfa4gbdv> <div class="scenario-timeblock__time" data-astro-cid-jfa4gbdv>17:20 — 18:20</div> <h2 data-astro-cid-jfa4gbdv>Знакомство гостей с вечером</h2> </div> <div class="scenario-prose" data-astro-cid-jfa4gbdv> <p data-astro-cid-jfa4gbdv>
+</p> </div> </section> <section class="scenario-timeblock" data-astro-cid-jfa4gbdv> <div class="scenario-timeblock__meta" data-astro-cid-jfa4gbdv> <div class="scenario-timeblock__time" data-astro-cid-jfa4gbdv>17:20 — 18:20</div> <h2 data-astro-cid-jfa4gbdv>Знакомство гостей с вечером</h2> </div> <div class="scenario-prose" data-astro-cid-jfa4gbdv> <p data-astro-cid-jfa4gbdv>
 Первый банкетный блок нужен не только для того, чтобы сразу всех
             развлечь.
             Его главная задача — <strong data-astro-cid-jfa4gbdv>познакомить гостей с правилами вечера</strong>.
@@ -669,7 +792,7 @@ Welcome — это не просто время ожидания, а базов�
           Именно это я и собираю на подготовке: не набор развлечений, а понятный
           ритм, в котором людям легко быть внутри праздника.
 </p> </section> </article> <section class="expert-conversion" data-testid="expert-conversion-scenario" aria-label="Материалы и связь с Тимуром">
-  <section class="tg-plan-cta tg-plan-cta--expert" aria-label="Всё для подготовки к свадьбе">
+    <section class="tg-plan-cta tg-plan-cta--expert" aria-label="Всё для подготовки к свадьбе">
     <div class="tg-plan-cta__inner">
       <div class="tg-plan-cta__content">
         <h2>Всё для подготовки к свадьбе</h2>
@@ -706,7 +829,7 @@ Welcome — это не просто время ожидания, а базов�
     </div>
   </footer>
 
-  <style>
+    <style>
     @font-face{font-family:"Coolvetica";src:url("/fonts/coolvetica-condensed.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
     @font-face{font-family:"Manrope";src:url("/fonts/manrope-variable.ttf") format("truetype");font-weight:200 800;font-style:normal;font-display:swap}
     .expert-conversion{--t-headline-font:"Coolvetica",Arial,sans-serif;--t-text-font:"Manrope",Arial,sans-serif;color:#1c1b1a;background:#fffefa;font-family:var(--t-text-font)}
@@ -733,6 +856,7 @@ Welcome — это не просто время ожидания, а базов�
     .tg-plan-cta--expert .tg-plan-cta__photo{display:block;justify-self:end;width:min(100%,460px);aspect-ratio:1760/960;overflow:hidden;background:#d8d0c8;-webkit-mask:var(--tg-home-photo-mask) center / 100% 100% no-repeat;mask:var(--tg-home-photo-mask) center / 100% 100% no-repeat}
     .tg-plan-cta--expert .tg-plan-cta__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 23%;filter:grayscale(1)}
     .tg-plan-cta--expert .tg-plan-cta__photo--materials img{object-position:60% 19%}.tg-plan-cta--expert .tg-plan-cta__photo--preparation-plan img{object-position:62% 27%}
+    .tg-plan-cta--webinar-contact.tg-plan-cta--expert{margin:0 auto;padding:0 24px 32px;width:min(100%,1120px);box-sizing:border-box}.tg-plan-cta--webinar-contact .tg-plan-cta__actions{display:block;width:min(100%,365px);margin-top:0}
     .expert-conversion__shell{width:min(1120px,calc(100% - 48px));margin:0 auto}.expert-conversion__footer{padding:44px 0;background:#241d19;color:#fffaf4;font-family:var(--t-text-font)}.expert-conversion__footer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.expert-conversion__footer h3{margin:0 0 14px;color:rgba(255,250,244,.66);font-family:var(--t-headline-font);font-size:24px;font-weight:500}.expert-conversion__footer a{display:block;margin-top:10px;color:#fffaf4;font-size:15px;line-height:1.35;text-decoration:underline;text-decoration-color:rgba(255,250,244,.28);text-underline-offset:4px}
     @media(max-width:900px){.tg-plan-cta--expert{margin-top:28px;padding:40px 0 48px}.tg-plan-cta--expert .tg-plan-cta__inner{grid-template-columns:minmax(0,1fr) minmax(210px,.5fr);gap:30px;width:min(100% - 40px,1120px)}.tg-plan-cta--expert .tg-plan-cta__photo{width:min(100%,380px)}.tg-plan-cta--expert h2{font-size:clamp(42px,5.4vw,54px)}.expert-conversion__footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:640px){.tg-plan-cta--expert{margin-top:20px;padding:34px 0 38px}.tg-plan-cta--expert .tg-plan-cta__inner{grid-template-columns:1fr;gap:26px;width:min(100% - 32px,1120px)}.tg-plan-cta--expert .tg-plan-cta__photo{order:-1;justify-self:start;width:min(100%,430px)}.tg-plan-cta--expert .tg-plan-cta__photo img,.tg-plan-cta--expert .tg-plan-cta__photo--materials img,.tg-plan-cta--expert .tg-plan-cta__photo--preparation-plan img{object-position:62% 18%}.tg-plan-cta--expert h2{margin-bottom:18px;font-size:38px}.tg-plan-cta--expert .tg-plan-cta__text{font-size:17px;line-height:1.25}.tg-plan-cta--expert .tg-plan-cta__actions{gap:9px;margin-top:24px}.tg-plan-cta--expert .tg-plan-cta__phone{margin-top:20px;font-size:30px}.expert-conversion__shell{width:min(100% - 32px,1120px)}.expert-conversion__footer{padding:32px 0}.expert-conversion__footer-grid{grid-template-columns:1fr;gap:24px}.expert-conversion__footer h3{font-size:22px}}

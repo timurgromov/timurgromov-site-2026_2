@@ -46,6 +46,89 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script><scrip
     var quoteVisitKeys = Object.create(null);
     var clientIdPromise = null;
     var trackingParams = null;
+    var weddingPricesPages = {"/articles/byudzhet-svadby-v-moskve/":"budget","/articles/plan-podgotovki-k-svadbe/":"plan","/scenario/":"scenario","/materials/":"webinar"};
+    var weddingPricesKey = 'tg_wedding_prices_from';
+    var weddingPricesJourney = readWeddingPricesJourney();
+
+    function weddingPage(url){
+      return Object.keys(weddingPricesPages).find(function(path){
+        return url.pathname.endsWith(path);
+      });
+    }
+
+    function readWeddingPricesJourney(){
+      var current = new URL(window.location.href);
+      var marker = current.searchParams.get('wedding_prices_from');
+      var landing = '';
+      if (marker && current.hash === '#price') {
+        var referrer = document.referrer && new URL(document.referrer);
+        var path = referrer && referrer.origin === current.origin && weddingPage(referrer);
+        if (path && weddingPricesPages[path] === marker) landing = marker;
+        current.searchParams.delete('wedding_prices_from');
+        window.history.replaceState(window.history.state, '', current);
+      }
+      var previous;
+      try {
+        if (landing) {
+          window.sessionStorage.setItem(weddingPricesKey, JSON.stringify({
+            page: landing, expiresAt: Date.now() + 30 * 60 * 1000
+          }));
+        }
+        previous = JSON.parse(window.sessionStorage.getItem(weddingPricesKey) || 'null');
+      } catch (_error) {}
+      return {
+        landing: landing,
+        recent: previous && previous.expiresAt > Date.now() && Object.values(weddingPricesPages).includes(previous.page)
+          ? previous.page : landing
+      };
+    }
+
+    function trackWeddingPrices(){
+      function goal(page, action){
+        window.ym(100295805, 'reachGoal', 'wedding_prices_' + page + '_' + action);
+      }
+
+      function whenVisible(element, callback){
+        if (!element || !window.IntersectionObserver) return;
+        function observe(){
+          if (document.visibilityState !== 'visible') return;
+          observer.observe(element);
+        }
+        var observer = new IntersectionObserver(function(entries){
+          if (document.visibilityState !== 'visible') {
+            observer.disconnect();
+            return;
+          }
+          if (entries.some(function(entry){ return entry.intersectionRatio >= 0.5; })) {
+            observer.disconnect();
+            document.removeEventListener('visibilitychange', observe);
+            callback();
+          }
+        }, { threshold: 0.5 });
+        document.addEventListener('visibilitychange', observe);
+        observe();
+      }
+
+      var button = document.querySelector('[data-wedding-prices]');
+      if (button) {
+        var source = button.dataset.weddingPrices;
+        whenVisible(button, function(){ goal(source, 'shown'); });
+        function followPrices(event){
+          if (event.defaultPrevented || event.button > 1) return;
+          var destination = new URL(button.href);
+          destination.searchParams.set('wedding_prices_from', source);
+          button.href = destination.toString();
+          goal(source, 'click');
+        }
+        button.addEventListener('click', followPrices);
+        button.addEventListener('auxclick', followPrices);
+      }
+      if (weddingPricesJourney.landing) {
+        whenVisible(document.querySelector('#wedding-pricing-title'), function(){
+          goal(weddingPricesJourney.landing, 'opened');
+        });
+      }
+    }
     var firstTouch = null;
     var firstTouchStorageKey = 'tg_first_touch_v1';
     var firstTouchTtlMs = 30 * 24 * 60 * 60 * 1000;
@@ -226,7 +309,8 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script><scrip
     }
 
     function getAcquisitionContext(){
-      return Object.assign({}, getFirstTouch().context || { channel: 'direct', landing_path: '/' });
+      return Object.assign({}, getFirstTouch().context || { channel: 'direct', landing_path: '/' },
+        weddingPricesJourney.recent ? { wedding_prices_from: weddingPricesJourney.recent } : {});
     }
 
     window.tgGetTrackingBundle = function(){
@@ -330,7 +414,7 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script><scrip
                 entry_engine: context.engine || '',
                 entry_referrer_host: context.referrer_host || '',
                 entry_landing_path: context.landing_path || '/'
-              }),
+              }, context.wedding_prices_from ? { entry_wedding_prices_from: context.wedding_prices_from } : {}),
               landing_url: touch.landing_url || window.location.origin + (window.location.pathname || '/'),
               cta_code: ctaCode
             }),
@@ -422,8 +506,12 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script><scrip
       }
     }, true);
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMessengerLinks);
-    else bindMessengerLinks();
+    function bindSiteTracking(){
+      trackWeddingPrices();
+      bindMessengerLinks();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindSiteTracking);
+    else bindSiteTracking();
     window.addEventListener('load', bindMessengerLinks);
   }());
 </script><script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"8 секретов успешной свадьбы","description":"Вебинар с практическими советами по подготовке к свадьбе, таймингу, бюджету и выбору команды.","thumbnailUrl":["https://timurgromov.ru/images/materials-poster.jpg"],"uploadDate":"2026-07-07T10:25:34+03:00","contentUrl":"https://media.213-176-94-245.sslip.io/materials_webinar_online_razbor_20260707_browser.mp4","mainEntityOfPage":"https://timurgromov.ru/materials/","inLanguage":"ru-RU","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Тимур Громов","url":"https://timurgromov.ru/"}}</script><script>
@@ -2114,33 +2202,55 @@ role="dialog"
 aria-modal="true"
 tabindex="-1"> <div class="t-popup__container t-width t-valign_middle"> </div> <div class="t-popup__close t-popup__block-close"> <button type="button" class="t-popup__close-wrapper t-popup__block-close-button" aria-label="Закрыть диалоговое окно"> <svg role="presentation" class="t-popup__close-icon" width="23px" height="23px" viewBox="0 0 23 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"> <g stroke="none" stroke-width="1" fill="#fa4604" fill-rule="evenodd"> <rect transform="translate(11.313708, 11.313708) rotate(-45.000000) translate(-11.313708, -11.313708) " x="10.3137085" y="-3.6862915" width="2" height="30"></rect> <rect transform="translate(11.313708, 11.313708) rotate(-315.000000) translate(-11.313708, -11.313708) " x="10.3137085" y="-3.6862915" width="2" height="30"></rect> </g> </svg> </button> </div> </div> <div class="t-popup__bg"></div></div> <style>#rec893281054[data-record-type="396"],#rec893281054[data-parenttplid="396"]{display:none;}.t1093 .t-popup #rec893281054[data-record-type="396"],.t1093 .t-popup #rec893281054[data-parenttplid="396"]{display:block;}</style> <style>#rec893280313 .t1093 .t-popup__bg{background-color:rgba(28,27,26,0.50);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}</style> <style>#rec893280313 .t1093 .t-popup.t-popup-anim-fadein .t-popup__container{transition-timing-function:ease-in-out;}</style> <script>t_onReady(function() {t_onFuncLoad('t1093__init',function() {t1093__init('893280313');});t_onFuncLoad('t1093__initPopup',function() {t1093__initPopup('893280313');});});</script> </div> <div id="rec893281054" class="r t-rec" style=" " data-animationappear="off" data-record-type="396"> <!-- T396 --> <style>#rec893281054 .t396__artboard {height:1051px;}#rec893281054 .t396__filter {height:1051px;}#rec893281054 .t396__carrier{height:1051px;background-position:center center;background-attachment:scroll;background-size:cover;background-repeat:no-repeat;}@media screen and (max-width:1919px) {#rec893281054 .t396__artboard,#rec893281054 .t396__filter,#rec893281054 .t396__carrier {height:630px;}#rec893281054 .t396__filter {}#rec893281054 .t396__carrier {background-attachment:scroll;}}@media screen and (max-width:1199px) {#rec893281054 .t396__artboard,#rec893281054 .t396__filter,#rec893281054 .t396__carrier {height:835px;}#rec893281054 .t396__filter {}#rec893281054 .t396__carrier {background-attachment:scroll;}}@media screen and (max-width:639px) {#rec893281054 .t396__artboard,#rec893281054 .t396__filter,#rec893281054 .t396__carrier {height:584px;}#rec893281054 .t396__filter {}#rec893281054 .t396__carrier {background-attachment:scroll;}}#rec893281054 .tn-elem[data-elem-id="1738914997114"]{z-index:3;top:60px;;left:calc(50% - 960px + 703px);;width:514px;height:931px;}#rec893281054 .tn-elem[data-elem-id="1738914997114"] .tn-atom{border-radius:15px 15px 15px 15px;background-color:#fffefa;background-position:center center;border-width:var(--t396-borderwidth,0);border-style:var(--t396-borderstyle,solid);border-color:var(--t396-bordercolor,transparent);transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;}@media screen and (max-width:1919px){#rec893281054 .tn-elem[data-elem-id="1738914997114"]{top:15px;;left:calc(50% - 600px + 446px);;width:308px;height:600px;}}@media screen and (max-width:1199px){#rec893281054 .tn-elem[data-elem-id="1738914997114"]{top:60px;;left:calc(50% - 320px + 130px);;width:380px;height:744px;}}@media screen and (max-width:639px){#rec893281054 .tn-elem[data-elem-id="1738914997114"]{top:10px;;left:calc(50% - 160px + 10px);;width:300px;height:564px;border-radius:10px 10px 10px 10px;}#rec893281054 .tn-elem[data-elem-id="1738914997114"] .tn-atom{background-size:cover;border-radius:10px 10px 10px 10px;}}#rec893281054 .tn-elem[data-elem-id="1738915167129"]{z-index:5;top:110px;;left:calc(50% - 960px + 769px);;width:382px;height:679px;}#rec893281054 .tn-elem[data-elem-id="1738915167129"] .tn-atom{border-radius:10px 10px 10px 10px;overflow:hidden;background-position:center center;border-width:var(--t396-borderwidth,0);border-style:var(--t396-borderstyle,solid);border-color:var(--t396-bordercolor,transparent);transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;}@media screen and (max-width:1919px){#rec893281054 .tn-elem[data-elem-id="1738915167129"]{top:45px;;left:calc(50% - 600px + 477px);;width:246px;height:437px;}}@media screen and (max-width:1199px){#rec893281054 .tn-elem[data-elem-id="1738915167129"]{top:80px;;left:calc(50% - 320px + 150px);;width:340px;height:605px;}}@media screen and (max-width:639px){#rec893281054 .tn-elem[data-elem-id="1738915167129"]{top:25px;;left:calc(50% - 160px + 25px);;width:270px;height:480px;}#rec893281054 .tn-elem[data-elem-id="1738915167129"] .tn-atom{background-size:cover;border-radius:7px 7px 7px 7px;overflow:hidden;}}#rec893281054 .tn-elem[data-elem-id="1738915549505"]{color:#1c1b1a;text-align:center;z-index:6;top:812px;;left:calc(50% - 960px + 718px);;width:485px;height:129px;}#rec893281054 .tn-elem[data-elem-id="1738915549505"] .tn-atom{vertical-align:middle;color:#1c1b1a;font-size:43px;font-family:'Coolvetica',Arial,sans-serif;line-height:1;font-weight:500;background-position:center center;border-width:var(--t396-borderwidth,0);border-style:var(--t396-borderstyle,solid);border-color:var(--t396-bordercolor,transparent);transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;text-shadow:var(--t396-shadow-text-x,0px) var(--t396-shadow-text-y,0px) var(--t396-shadow-text-blur,0px) rgba(var(--t396-shadow-text-color),var(--t396-shadow-text-opacity,100%));}@media screen and (max-width:1919px){#rec893281054 .tn-elem[data-elem-id="1738915549505"]{top:501px;;left:calc(50% - 600px + 462px);;width:277px;height:auto;text-align:center;}#rec893281054 .tn-elem[data-elem-id="1738915549505"] .tn-atom{font-size:27px;background-size:cover;}}@media screen and (max-width:1199px){#rec893281054 .tn-elem[data-elem-id="1738915549505"]{top:702px;;left:calc(50% - 320px + 180px);;width:281px;height:81px;}#rec893281054 .tn-elem[data-elem-id="1738915549505"] .tn-atom{vertical-align:middle;white-space:normal;background-size:cover;}}@media screen and (max-width:639px){#rec893281054 .tn-elem[data-elem-id="1738915549505"]{top:516px;;left:calc(50% - 160px + 33px);;width:254px;height:auto;}#rec893281054 .tn-elem[data-elem-id="1738915549505"] .tn-atom{vertical-align:middle;white-space:normal;font-size:20px;background-size:cover;}}</style> <div class='t396'> <div class="t396__artboard" data-artboard-recid="893281054" data-artboard-screens="320,640,1200,1920" data-artboard-height="1051" data-artboard-valign="center" data-artboard-upscale="window" data-artboard-height-res-320="584" data-artboard-height-res-640="835" data-artboard-height-res-1200="630"> <div class="t396__carrier" data-artboard-recid="893281054"></div> <div class="t396__filter" data-artboard-recid="893281054"></div> <div class='t396__elem tn-elem tn-elem__8932810541738914997114' data-elem-id='1738914997114' data-elem-type='shape' data-field-top-value="60" data-field-left-value="703" data-field-height-value="931" data-field-width-value="514" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-field-widthmode-value="fixed" data-field-heightmode-value="fixed" data-field-top-res-320-value="10" data-field-left-res-320-value="10" data-field-height-res-320-value="564" data-field-width-res-320-value="300" data-field-widthmode-res-320-value="fixed" data-field-heightmode-res-320-value="fixed" data-field-top-res-640-value="60" data-field-left-res-640-value="130" data-field-height-res-640-value="744" data-field-width-res-640-value="380" data-field-widthmode-res-640-value="fixed" data-field-heightmode-res-640-value="fixed" data-field-top-res-1200-value="15" data-field-left-res-1200-value="446" data-field-height-res-1200-value="600" data-field-width-res-1200-value="308" data-field-widthmode-res-1200-value="fixed" data-field-heightmode-res-1200-value="fixed"> <div class='tn-atom'> </div> </div> <div class='t396__elem tn-elem tn-elem__8932810541738915167129' data-elem-id='1738915167129' data-elem-type='video' data-field-autoplay-value="y" data-field-mute-value="y" data-field-top-value="110" data-field-left-value="769" data-field-height-value="679" data-field-width-value="382" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-field-widthmode-value="fixed" data-field-heightmode-value="fixed" data-field-top-res-320-value="25" data-field-left-res-320-value="25" data-field-height-res-320-value="480" data-field-width-res-320-value="270" data-field-widthmode-res-320-value="fixed" data-field-heightmode-res-320-value="fixed" data-field-top-res-640-value="80" data-field-left-res-640-value="150" data-field-height-res-640-value="605" data-field-width-res-640-value="340" data-field-widthmode-res-640-value="fixed" data-field-heightmode-res-640-value="fixed" data-field-top-res-1200-value="45" data-field-left-res-1200-value="477" data-field-height-res-1200-value="437" data-field-width-res-1200-value="246" data-field-widthmode-res-1200-value="fixed" data-field-heightmode-res-1200-value="fixed"> <div class='tn-atom' style="height:100%;"> <div
 class='tn-atom__videoiframe' data-mp4video="https://media.213-176-94-245.sslip.io/materials_popup_6_20260617.mp4" style="width:100%; height:100%;"></div> </div> </div> <div class='t396__elem tn-elem tn-elem__8932810541738915549505' data-elem-id='1738915549505' data-elem-type='text' data-field-top-value="812" data-field-left-value="718" data-field-height-value="129" data-field-width-value="485" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-field-textfit-value="fixedsize" data-field-fontsize-value="43" data-field-top-res-320-value="516" data-field-left-res-320-value="33" data-field-height-res-320-value="1" data-field-width-res-320-value="254" data-field-heightunits-res-320-value="px" data-field-textfit-res-320-value="autoheight" data-field-heightmode-res-320-value="fixed" data-field-fontsize-res-320-value="20" data-field-top-res-640-value="702" data-field-left-res-640-value="180" data-field-height-res-640-value="81" data-field-width-res-640-value="281" data-field-textfit-res-640-value="fixedsize" data-field-top-res-1200-value="501" data-field-left-res-1200-value="462" data-field-height-res-1200-value="81" data-field-width-res-1200-value="277" data-field-fontsize-res-1200-value="27"> <div class='tn-atom'field='tn_text_1738915549505'>Особенности межнациональных свадеб: уникальный опыт для вашего праздника</div> </div> </div> </div> <script>t_onFuncLoad('t396_initialScale',function() {t396_initialScale('893281054');});t_onReady(function() {t_onFuncLoad('t396_init',function() {t396_init('893281054');});});</script> <!-- /T396 --> </div> <section class="expert-conversion" data-testid="expert-conversion-materials" aria-label="Материалы и связь с Тимуром">
-  <section class="tg-plan-cta tg-plan-cta--expert" aria-label="Всё для подготовки к свадьбе">
-    <div class="tg-plan-cta__inner">
-      <div class="tg-plan-cta__content">
-        <h2>Всё для подготовки к свадьбе</h2>
-        <p class="tg-plan-cta__text">В Telegram-боте вы получите Калькулятор мероприятий для расчёта свадебного бюджета, полезные материалы, порядок вечера, пример сценария и пошаговый план подготовки к свадьбе. Можно обсудить свою свадьбу с Тимуром или посмотреть сайт ведущего.</p>
-        <div class="tg-plan-cta__actions" aria-label="Выбрать следующий шаг">
-          <a class="tg-tilda-cta tg-plan-cta__button tg-plan-cta__button--primary" href="https://calcul.timurgromov.ru/api/v1/site/messenger-start?provider=telegram&mode=start&payload=site_plan_timurgromov__materials__final" target="_blank" rel="noopener noreferrer nofollow" data-plan-source="site_plan_timurgromov__materials__final" data-expert-cta="plan-telegram"><span class="tg-tilda-cta__plate" aria-hidden="true"></span>
+  <aside class="expert-conversion wedding-prices-cta" aria-labelledby="wedding-prices-webinar-title">
+    <div class="tg-plan-cta tg-plan-cta--expert">
+      <div class="tg-plan-cta__inner">
+        <div class="tg-plan-cta__content">
+          <h2 id="wedding-prices-webinar-title">Ведущий и DJ<br>на вашу свадьбу</h2>
+          <p class="tg-plan-cta__text">Состав программ и цены по датам.</p>
+          <div class="tg-plan-cta__actions">
+            <a class="tg-tilda-cta tg-plan-cta__button tg-plan-cta__button--primary" href="/#price" data-wedding-prices="webinar"><span class="tg-tilda-cta__plate" aria-hidden="true"></span>
   <span class="tg-tilda-cta__arrow-box" aria-hidden="true"></span>
-  <span class="tg-tilda-cta__label" data-tilda-cta-label>Получить в Telegram</span>
+  <span class="tg-tilda-cta__label" data-tilda-cta-label>Посмотреть цены и форматы</span>
   <span class="tg-tilda-cta__icon" aria-hidden="true"></span></a>
-          <a class="tg-tilda-cta tg-plan-cta__button tg-plan-cta__button--secondary" href="#consultation-contact" data-consultation-popup-open data-expert-cta="meeting-popup"><span class="tg-tilda-cta__plate" aria-hidden="true"></span>
+          </div>
+        </div>
+        <picture class="tg-plan-cta__photo" style="--tg-home-photo-mask:url('/images/tild3134-3130-4739-b462-666632633730______3iiwa_mnwni_1_2_.png')">
+          <source srcset="/images/timur-wedding-prices-portrait.avif" type="image/avif">
+          <img src="/images/timur-wedding-prices-portrait.webp" alt="Тимур Громов с микрофоном" width="900" height="1350" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+  </aside>
+  <style>
+    .wedding-prices-cta.expert-conversion{box-sizing:border-box;margin:24px 0 0;border-radius:28px;box-shadow:0 20px 48px rgba(36,29,25,.06);background:#fffefa;text-align:left}
+    .expert-conversion > .wedding-prices-cta{width:min(1080px,calc(100% - 48px));margin:32px auto 16px}
+    .wedding-prices-cta .tg-plan-cta--expert{margin:0;padding:32px 38px;background:transparent}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__inner{width:100%;gap:36px;grid-template-columns:minmax(0,1.05fr) minmax(0,.84fr)}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__actions{display:block;width:min(100%,365px);margin-top:22px}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-tilda-cta{--tg-cta-height:42px;--tg-cta-arrow-box:42px;--tg-cta-icon-size:14px;--tg-cta-font-size:14px}
+    .wedding-prices-cta .tg-plan-cta--expert h2{margin-bottom:12px;font-size:clamp(42px,4.2vw,54px)}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__text{font-size:18px}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-tilda-cta:focus-visible{outline:2px solid #9a3212;outline-offset:4px}
+    .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__photo img{object-position:50% 37.5%;filter:none}
+    @media(max-width:640px){
+      .expert-conversion > .wedding-prices-cta{width:calc(100% - 36px)}
+      .wedding-prices-cta .tg-plan-cta--expert{padding:22px 18px 24px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__inner{grid-template-columns:minmax(0,1fr);gap:20px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__photo{width:100%}
+      .wedding-prices-cta .tg-plan-cta--expert h2{font-size:39px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__text{font-size:16px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-plan-cta__actions{width:100%;margin-top:18px}
+      .wedding-prices-cta .tg-plan-cta--expert .tg-tilda-cta{--tg-cta-height:48px;--tg-cta-arrow-box:48px;--tg-cta-font-size:13px}
+      .wedding-prices-cta .tg-tilda-cta__label{padding-inline:6px;white-space:normal;text-align:center}
+    }
+  </style>
+    <div class="tg-plan-cta tg-plan-cta--expert tg-plan-cta--webinar-contact">
+      <div class="tg-plan-cta__actions"><a class="tg-tilda-cta tg-plan-cta__button tg-plan-cta__button--secondary" href="#consultation-contact" data-consultation-popup-open data-expert-cta="meeting-popup"><span class="tg-tilda-cta__plate" aria-hidden="true"></span>
   <span class="tg-tilda-cta__arrow-box" aria-hidden="true"></span>
   <span class="tg-tilda-cta__label" data-tilda-cta-label>Обсудить свадьбу</span>
-  <span class="tg-tilda-cta__icon" aria-hidden="true"></span></a>
-          <a class="tg-tilda-cta tg-plan-cta__button tg-plan-cta__button--secondary" href="/" data-expert-cta="host-home"><span class="tg-tilda-cta__plate" aria-hidden="true"></span>
-  <span class="tg-tilda-cta__arrow-box" aria-hidden="true"></span>
-  <span class="tg-tilda-cta__label" data-tilda-cta-label>Сайт ведущего</span>
-  <span class="tg-tilda-cta__icon" aria-hidden="true"></span></a>
-        </div>
-        <a class="tg-plan-cta__phone" href="tel:+79253900772">+7 925 390 07 72</a>
-      </div>
-      <picture class="tg-plan-cta__photo tg-plan-cta__photo--materials" style="--tg-home-photo-mask:url('/images/tild3134-3130-4739-b462-666632633730______3iiwa_mnwni_1_2_.png')">
-        <source srcset="/images/timur-calculator-contact-portrait.avif" type="image/avif" />
-        <img src="/images/timur-calculator-contact-portrait.webp" alt="Тимур Громов" width="900" height="1200" loading="lazy" />
-      </picture>
+  <span class="tg-tilda-cta__icon" aria-hidden="true"></span></a></div>
     </div>
-  </section>
 
   <footer class="expert-conversion__footer">
     <div class="expert-conversion__shell expert-conversion__footer-grid">
@@ -2151,7 +2261,7 @@ class='tn-atom__videoiframe' data-mp4video="https://media.213-176-94-245.sslip.i
     </div>
   </footer>
 
-  <style>
+    <style>
     @font-face{font-family:"Coolvetica";src:url("/fonts/coolvetica-condensed.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
     @font-face{font-family:"Manrope";src:url("/fonts/manrope-variable.ttf") format("truetype");font-weight:200 800;font-style:normal;font-display:swap}
     .expert-conversion{--t-headline-font:"Coolvetica",Arial,sans-serif;--t-text-font:"Manrope",Arial,sans-serif;color:#1c1b1a;background:#fffefa;font-family:var(--t-text-font)}
@@ -2178,6 +2288,7 @@ class='tn-atom__videoiframe' data-mp4video="https://media.213-176-94-245.sslip.i
     .tg-plan-cta--expert .tg-plan-cta__photo{display:block;justify-self:end;width:min(100%,460px);aspect-ratio:1760/960;overflow:hidden;background:#d8d0c8;-webkit-mask:var(--tg-home-photo-mask) center / 100% 100% no-repeat;mask:var(--tg-home-photo-mask) center / 100% 100% no-repeat}
     .tg-plan-cta--expert .tg-plan-cta__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 23%;filter:grayscale(1)}
     .tg-plan-cta--expert .tg-plan-cta__photo--materials img{object-position:60% 19%}.tg-plan-cta--expert .tg-plan-cta__photo--preparation-plan img{object-position:62% 27%}
+    .tg-plan-cta--webinar-contact.tg-plan-cta--expert{margin:0 auto;padding:0 24px 32px;width:min(100%,1120px);box-sizing:border-box}.tg-plan-cta--webinar-contact .tg-plan-cta__actions{display:block;width:min(100%,365px);margin-top:0}
     .expert-conversion__shell{width:min(1120px,calc(100% - 48px));margin:0 auto}.expert-conversion__footer{padding:44px 0;background:#241d19;color:#fffaf4;font-family:var(--t-text-font)}.expert-conversion__footer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.expert-conversion__footer h3{margin:0 0 14px;color:rgba(255,250,244,.66);font-family:var(--t-headline-font);font-size:24px;font-weight:500}.expert-conversion__footer a{display:block;margin-top:10px;color:#fffaf4;font-size:15px;line-height:1.35;text-decoration:underline;text-decoration-color:rgba(255,250,244,.28);text-underline-offset:4px}
     @media(max-width:900px){.tg-plan-cta--expert{margin-top:28px;padding:40px 0 48px}.tg-plan-cta--expert .tg-plan-cta__inner{grid-template-columns:minmax(0,1fr) minmax(210px,.5fr);gap:30px;width:min(100% - 40px,1120px)}.tg-plan-cta--expert .tg-plan-cta__photo{width:min(100%,380px)}.tg-plan-cta--expert h2{font-size:clamp(42px,5.4vw,54px)}.expert-conversion__footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:640px){.tg-plan-cta--expert{margin-top:20px;padding:34px 0 38px}.tg-plan-cta--expert .tg-plan-cta__inner{grid-template-columns:1fr;gap:26px;width:min(100% - 32px,1120px)}.tg-plan-cta--expert .tg-plan-cta__photo{order:-1;justify-self:start;width:min(100%,430px)}.tg-plan-cta--expert .tg-plan-cta__photo img,.tg-plan-cta--expert .tg-plan-cta__photo--materials img,.tg-plan-cta--expert .tg-plan-cta__photo--preparation-plan img{object-position:62% 18%}.tg-plan-cta--expert h2{margin-bottom:18px;font-size:38px}.tg-plan-cta--expert .tg-plan-cta__text{font-size:17px;line-height:1.25}.tg-plan-cta--expert .tg-plan-cta__actions{gap:9px;margin-top:24px}.tg-plan-cta--expert .tg-plan-cta__phone{margin-top:20px;font-size:30px}.expert-conversion__shell{width:min(100% - 32px,1120px)}.expert-conversion__footer{padding:32px 0}.expert-conversion__footer-grid{grid-template-columns:1fr;gap:24px}.expert-conversion__footer h3{font-size:22px}}
