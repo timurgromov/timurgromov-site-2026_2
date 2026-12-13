@@ -147,7 +147,31 @@ jobs:
 - Ошибка в workflow (лог job в Actions).
 - Лимиты / очередь GitHub (редко).
 
-## 5.1. Custom Domain Checklist
+## 5.1. GitHub Pages не доставил уже собранную версию
+
+Если шаг `Push dist to gh-pages` прошёл, а `pages-build-deployment`
+завершился с `deployment_failed`, проверь `deploy-version.json` на домене
+и в ветке `gh-pages`. Перед повтором сверь подтверждённый source SHA,
+настройку публикации из корня `gh-pages`, `CNAME` и отсутствие активного
+развёртывания в Actions. Статус `building` в API может сохраняться
+после ошибки конкретного запуска Pages.
+
+Когда в `gh-pages` есть проверенная сборка нужного коммита, запроси новое
+развёртывание штатным API GitHub Pages. Нужен авторизованный `gh` с правом
+обновлять Pages этого репозитория.
+
+```bash
+gh api --method POST repos/timurgromov/timurgromov-site-2026_2/pages/builds
+gh api repos/timurgromov/timurgromov-site-2026_2/pages/builds/latest --jq '{status,commit,error}'
+```
+
+Сверь успешный запуск Pages для текущего коммита `gh-pages`, затем проверь
+точный source SHA в паспорте на `timurgromov.ru` и сами изменения в браузере.
+13 декабря 2026 года ручной запрос доставил прежний артефакт `70d07d2`
+с исходным коммитом `a2d6eff` после ошибок автоматической доставки.
+[Успешный запуск Pages](https://github.com/timurgromov/timurgromov-site-2026_2/actions/runs/49160425546).
+
+## 5.2. Custom Domain Checklist
 
 Для `timurgromov.ru` держать такую схему:
 
