@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "change_id": "2026-12-13-wedding-prices-cta-copy",
+  "change_kind": "CTA copy",
+  "requested_visible_change": "Утверждённый текст блока свадебных цен на четырёх страницах.",
+  "expected_visible_delta": "Имя и услуга в заголовке, программы с DJ и выбор даты в описании, назначение перехода в кнопке.",
+  "attempt_number": 1,
+  "checked_after_last_edit": true,
+  "candidate_diff_sha256": "ed752ae07df04135d96b7b192d096ecfae1388c9cc4101ba2072b126a67d05f9",
+  "served_candidate": {
+    "url": "http://127.0.0.1:4383/articles/byudzhet-svadby-v-moskve/",
+    "source_ref": "Локальный dist на baf6493 с утверждённым текстом",
+    "fresh_reload": true
+  },
+  "target": {
+    "surface": "Бюджет, план, сценарий и запись вебинара",
+    "state": "Публичные статьи, карточка цен в согласованной позиции",
+    "selector_or_slide_id": "[data-wedding-prices]",
+    "action": "Прокрутить к карточке, прочитать новый текст, нажать кнопку и проверить видимость цен."
+  },
+  "must_remain_unchanged": [
+    "Оранжевая кнопка и штатная стрелка",
+    "Цветной портрет",
+    "Назначение ссылки",
+    "Три цели Метрики каждой страницы"
+  ],
+  "required_viewports": [
+    "320x740",
+    "390x844",
+    "1440x900"
+  ],
+  "observations": [
+    {
+      "viewport": "320x740",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Бюджет: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "Бюджет: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 3.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "320x740",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "План: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "План: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 3.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "320x740",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Сценарий: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "Сценарий: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 3.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "320x740",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Вебинар: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "Вебинар: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 3.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Бюджет: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "Бюджет: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 2.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "План: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "План: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 2.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Сценарий: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "Сценарий: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 2.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Вебинар: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "Вебинар: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 2.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Бюджет: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "Бюджет: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 2.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "План: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "План: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 2.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Сценарий: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "Сценарий: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 2.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "Вебинар: «Ведущий и DJ на вашу свадьбу», «Посмотреть цены и форматы», выпуск baf6493.",
+      "after_signature": "Вебинар: «Тимур Громов — ведущий на свадьбу», «Цены и форматы на сайте». Строк в заголовке: 2.",
+      "observed_visible_result": "Новый текст помещается в карточку, фирменная стрелка видна, кнопка приводит к видимым ценам. Все три события подтверждены.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    }
+  ]
+}

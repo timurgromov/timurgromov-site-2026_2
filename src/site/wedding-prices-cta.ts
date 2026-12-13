@@ -15,10 +15,10 @@ export const renderWeddingPricesCta = (basePath: string, page: WeddingPricesPage
     <div class="tg-plan-cta tg-plan-cta--expert">
       <div class="tg-plan-cta__inner">
         <div class="tg-plan-cta__content">
-          <h2 id="wedding-prices-${page}-title">Ведущий и DJ<br>на вашу свадьбу</h2>
-          <p class="tg-plan-cta__text">Состав программ и цены по датам.</p>
+          <h2 id="wedding-prices-${page}-title">Тимур Громов —<br>ведущий на свадьбу</h2>
+          <p class="tg-plan-cta__text">Свадебные программы с DJ. Выберите дату, чтобы узнать стоимость.</p>
           <div class="tg-plan-cta__actions">
-            ${tildaCtaLink("tg-plan-cta__button tg-plan-cta__button--primary", `${basePath}#price`, "Посмотреть цены и форматы", `data-wedding-prices="${page}"`)}
+            ${tildaCtaLink("tg-plan-cta__button tg-plan-cta__button--primary", `${basePath}#price`, "Цены и форматы на сайте", `data-wedding-prices="${page}"`)}
           </div>
         </div>
         <picture class="tg-plan-cta__photo" style="--tg-home-photo-mask:url('${mask}')">
