@@ -1,13 +1,11 @@
 ---
 import '../styles/wedding-date-pricing.css';
 import { tildaCtaInner } from '../site/tilda-cta';
-import { weddingDecemberPriceRows, weddingDecemberPricingYears } from '../site/wedding-december-prices';
 import {
   formatWeddingRubles, weddingDateTiers, weddingPackagePrice, weddingPackages,
 } from '../site/wedding-prices';
 
 const headingId = 'wedding-pricing-title';
-const decemberYearsLabel = weddingDecemberPricingYears.join(' и ');
 const baseHeading = 'Базовая стоимость на обычные даты';
 const basePrices = weddingPackages.map((pack) => weddingPackagePrice(pack, weddingDateTiers.regular));
 const items = ['Подготовка программы и тайминга', 'Ведение свадебного вечера', 'DJ и музыкальное сопровождение'];
@@ -88,14 +86,6 @@ const items = ['Подготовка программы и тайминга', '�
       </div>
     </div>
 
-    <aside class="seasonal-pricing-table seasonal-pricing-case" aria-labelledby="wedding-chamber-case-title">
-      <div>
-        <h3 id="wedding-chamber-case-title" class="seasonal-price-option__details-title">Камерная свадьба на озере Комо</h3>
-        <p class="seasonal-price-option__equipment">Для небольших свадеб в Москве и Подмосковье я тоже работаю в паре с DJ. Камерная программа — 5 часов, до 45 гостей.</p>
-      </div>
-      <a class="seasonal-price-option__details-link" href="#popup:ozero-komo">Смотреть видео <span aria-hidden="true">→</span></a>
-    </aside>
-
     <details class="seasonal-pricing-table">
       <summary>Посмотреть цены по типам дат</summary>
       <div class="seasonal-pricing-table__wrap">
@@ -122,34 +112,6 @@ const items = ['Подготовка программы и тайминга', '�
         </table>
       </div>
       <p class="seasonal-pricing-table__note">Оборудование уточним по площадке. Доступность даты и ставку музыкантов подтвердит Тимур.</p>
-    </details>
-
-    <details class="seasonal-pricing-table" data-wedding-december-table>
-      <summary>Посмотреть цены на декабрь {decemberYearsLabel}</summary>
-      <div class="seasonal-pricing-table__wrap">
-        <table>
-          <caption class="seasonal-pricing-table__caption">Стоимость свадебных программ в декабре {decemberYearsLabel} годов</caption>
-          <thead>
-            <tr>
-              <th scope="col">Даты</th>
-              {weddingPackages.map((pack) => <th scope="col">{pack.label}</th>)}
-              <th scope="col">Доп. час</th>
-            </tr>
-          </thead>
-          <tbody>
-            {weddingDecemberPriceRows.map((row) => (
-              <tr>
-                <th scope="row" data-label="Даты"><span>{row.fromDay === row.toDay ? row.fromDay : row.fromDay + '–' + row.toDay} декабря</span></th>
-                {weddingPackages.map((pack, index) => (
-                  <td data-label={pack.label}>{pack.liveMusic || row.fromDay === 31 ? 'от ' : ''}{formatWeddingRubles(row.prices[index])}</td>
-                ))}
-                <td data-label="Доп. час">{formatWeddingRubles(row.extension)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="seasonal-pricing-table__note">Декабрьские цены действуют на выбранную дату. Оборудование уточним по площадке.</p>
     </details>
   </div>
 </section>
