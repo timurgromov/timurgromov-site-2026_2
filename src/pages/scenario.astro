@@ -1,6 +1,6 @@
 ---
+import { renderWeddingPricesCta } from "../site/wedding-prices-cta";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ExpertMaterialsInlineCta from "../components/ExpertMaterialsInlineCta.astro";
 import WeddingArticleHero from "../components/WeddingArticleHero.astro";
 import WeddingArticleIntro from "../components/WeddingArticleIntro.astro";
 import { renderExpertConversionContour } from "../site/expert-conversion";
@@ -252,6 +252,8 @@ const mistakes = [
         </div>
       </section>
 
+      <Fragment set:html={renderWeddingPricesCta(homeHref, "scenario")} />
+
       <section class="scenario-timeblock">
         <div class="scenario-timeblock__meta">
           <div class="scenario-timeblock__time">16:40 — 17:20</div>
@@ -323,12 +325,6 @@ const mistakes = [
           </p>
         </div>
       </section>
-
-      <ExpertMaterialsInlineCta
-        entrypoint="scenario"
-        placement="mid_article"
-        copy="Хотите собрать свой вечер по этой логике? В Telegram можно получить калькулятор, пример сценария и план подготовки."
-      />
 
       <section class="scenario-timeblock">
         <div class="scenario-timeblock__meta">

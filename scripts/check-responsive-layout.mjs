@@ -212,7 +212,8 @@ function assertExpertConversionPortrait(result) {
   if (!result.expertConversionPortrait) {
     fail("Final expert CTA portrait is missing", result);
   }
-  if (result.expertConversionPortrait.objectPosition !== "62% 18%") {
+  const expectedCrop = result.route === "/materials/" ? "50% 37.5%" : "62% 18%";
+  if (result.expertConversionPortrait.objectPosition !== expectedCrop) {
     fail("Mobile final expert CTA portrait lost its approved head-safe framing", result);
   }
 }
@@ -696,7 +697,7 @@ async function measure(page, route, viewport, watchedTextSelectors) {
             : null,
         }
       : null;
-    const expertConversionPortraitImage = document.querySelector('[data-testid^="expert-conversion-"] .tg-plan-cta__photo img');
+    const expertConversionPortraitImage = document.querySelector('[data-testid^="expert-conversion-"] > .tg-plan-cta .tg-plan-cta__photo img, [data-testid="expert-conversion-materials"] .wedding-prices-cta img');
     const expertConversionPortrait = expertConversionPortraitImage
       ? {
           objectPosition: getComputedStyle(expertConversionPortraitImage).objectPosition,

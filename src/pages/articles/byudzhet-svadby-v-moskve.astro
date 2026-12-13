@@ -1,4 +1,5 @@
 ---
+import { renderWeddingPricesCta } from "../../site/wedding-prices-cta";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CalculatorCtaPair from "../../components/CalculatorCtaPair.astro";
 import WeddingArticleHero from "../../components/WeddingArticleHero.astro";
@@ -203,6 +204,7 @@ const articleSchema = {
       </nav>
 
       {chapters.map((chapter) => (
+        <>
         <section class="budget-chapter" id={chapter.id}>
           <div class="budget-chapter__meta">
             <span class="budget-chapter__number">{chapter.number}</span>
@@ -213,16 +215,9 @@ const articleSchema = {
             <ul>{chapter.list.map((item) => <li>{item}</li>)}</ul>
           </div>
         </section>
+        {chapter.id === "komanda" && <Fragment set:html={renderWeddingPricesCta(homeHref, "budget")} />}
+        </>
       ))}
-
-      <aside class="budget-mid-cta" aria-labelledby="mid-cta-title">
-        <div>
-          <p class="budget-eyebrow">Посчитайте свою свадьбу</p>
-          <h2 id="mid-cta-title">Выберите нужные расходы и соберите свою смету</h2>
-          <p>Калькулятор откроется внутри выбранного мессенджера, а расчёт сохранится автоматически.</p>
-        </div>
-        <CalculatorCtaPair placement="mid_article" />
-      </aside>
 
       <section class="budget-chapter" id="unexpected">
         <div class="budget-chapter__meta">
@@ -452,9 +447,6 @@ const articleSchema = {
   .budget-estimate__table th span { display: block; color: var(--muted); font-weight: 400; }
   .budget-estimate__table tfoot tr:last-child { font-weight: 700; }
 
-  .budget-mid-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .82fr); gap: 34px; align-items: center; margin-top: 60px; padding: 38px; border-radius: 28px; background: #fffefa; box-shadow: 0 20px 48px rgba(36,29,25,.06); }
-  .budget-mid-cta h2 { max-width: 690px; font-size: clamp(34px, 3.6vw, 48px); line-height: .98; }
-  .budget-mid-cta > div > p:last-child { margin: 18px 0 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
 
   .budget-rule { display: grid; gap: 8px; margin-top: 30px; padding: 20px 22px; border-left: 2px solid var(--accent); background: rgba(255,255,255,.52); }
   .budget-rule strong { color: var(--accent); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
@@ -484,7 +476,7 @@ const articleSchema = {
   .budget-plan-link a { color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
 
   @media (max-width: 900px) {
-    .budget-mid-cta, .budget-final-cta { grid-template-columns: 1fr; align-items: start; }
+    .budget-final-cta { grid-template-columns: 1fr; align-items: start; }
     .budget-screens { gap: 16px; }
   }
 
@@ -505,7 +497,6 @@ const articleSchema = {
     .budget-chapter { gap: 20px; margin-top: 38px; padding-top: 30px; }
     .budget-chapter__meta { position: static; }
     .budget-chapter p, .budget-chapter li { font-size: 17px; line-height: 1.56; }
-    .budget-mid-cta { gap: 24px; margin-top: 42px; padding: 26px 20px; border-radius: 24px; }
     .budget-calculator { margin: 48px -2px 0; padding: 38px 18px 30px; border-radius: 26px; }
     .budget-calculator__head > p:last-child { font-size: 17px; line-height: 1.55; }
     .budget-final-cta { gap: 24px; margin-top: 42px; padding-top: 30px; }

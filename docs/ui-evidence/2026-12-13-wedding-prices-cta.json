@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "change_id": "2026-12-13-wedding-prices-cta",
+  "change_kind": "wedding CTA",
+  "requested_visible_change": "Утверждённая карточка с новым цветным портретом на четырёх свадебных страницах.",
+  "expected_visible_delta": "Карточка стоит в согласованном месте, использует фирменную стрелку и ведёт к ценам.",
+  "attempt_number": 1,
+  "checked_after_last_edit": true,
+  "candidate_diff_sha256": "d807f5ea62f9e24df3cfd92a505f5787648a553f1eb25894cf905c754d797920",
+  "served_candidate": {
+    "url": "http://127.0.0.1:4383/articles/byudzhet-svadby-v-moskve/",
+    "source_ref": "Локальный dist на e8efb09 с утверждёнными изменениями",
+    "fresh_reload": true
+  },
+  "target": {
+    "surface": "Бюджет, план, сценарий, запись вебинара",
+    "state": "Публичные страницы",
+    "selector_or_slide_id": "[data-wedding-prices]",
+    "action": "Прокрутить страницу к карточке, сравнить фото и перейти к ценам."
+  },
+  "must_remain_unchanged": [
+    "Полные тексты статей",
+    "Калькулятор в сохранённых позициях",
+    "Видео, конспект и контакт вебинара",
+    "Раздел цен"
+  ],
+  "required_viewports": [
+    "390x844",
+    "430x932",
+    "1440x900"
+  ],
+  "observations": [
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "Бюджет. Ширина карточки 354 px, кнопки по высоте 48 px, object-position 50% 37.5%.",
+      "observed_visible_result": "Бюджет. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "План. Ширина карточки 354 px, кнопки по высоте 48 px, object-position 50% 37.5%.",
+      "observed_visible_result": "План. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "Сценарий. Ширина карточки 354 px, кнопки по высоте 48 px, object-position 50% 37.5%.",
+      "observed_visible_result": "Сценарий. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "Вебинар. Ширина карточки 354 px, кнопки по высоте 48 px, object-position 50% 37.5%.",
+      "observed_visible_result": "Вебинар. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "430x932",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "Бюджет. Ширина карточки 394 px, кнопки по высоте 48 px, object-position 50% 37.5%.",
+      "observed_visible_result": "Бюджет. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "430x932",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "План. Ширина карточки 394 px, кнопки по высоте 48 px, object-position 50% 37.5%.",
+      "observed_visible_result": "План. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "430x932",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "Сценарий. Ширина карточки 394 px, кнопки по высоте 48 px, object-position 50% 37.5%.",
+      "observed_visible_result": "Сценарий. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "430x932",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "Вебинар. Ширина карточки 394 px, кнопки по высоте 48 px, object-position 50% 37.5%.",
+      "observed_visible_result": "Вебинар. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "Бюджет. Ширина карточки 1032 px, кнопки по высоте 42 px, object-position 50% 37.5%.",
+      "observed_visible_result": "Бюджет. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "План. Ширина карточки 1032 px, кнопки по высоте 42 px, object-position 50% 37.5%.",
+      "observed_visible_result": "План. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "Сценарий. Ширина карточки 1032 px, кнопки по высоте 42 px, object-position 50% 37.5%.",
+      "observed_visible_result": "Сценарий. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chromium, точный CSS viewport",
+      "before_signature": "На опубликованной странице карточки цен с цветным портретом нет, сохранённый соседний блок на месте.",
+      "after_signature": "Вебинар. Ширина карточки 1080 px, кнопки по высоте 42 px, object-position 50% 37.5%.",
+      "observed_visible_result": "Вебинар. Цветной портрет в фирменной маске, оранжевая кнопка со штатной стрелкой. Клик показывает раздел цен.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    }
+  ]
+}

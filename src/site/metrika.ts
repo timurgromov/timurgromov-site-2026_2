@@ -1,3 +1,4 @@
+import { weddingPricesPages } from "./wedding-prices-cta";
 import { messengerStartEndpoint } from './home-data';
 
 export const yandexMetrikaId = "100295805";
@@ -49,6 +50,89 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
     var quoteVisitKeys = Object.create(null);
     var clientIdPromise = null;
     var trackingParams = null;
+    var weddingPricesPages = ${JSON.stringify(weddingPricesPages)};
+    var weddingPricesKey = 'tg_wedding_prices_from';
+    var weddingPricesJourney = readWeddingPricesJourney();
+
+    function weddingPage(url){
+      return Object.keys(weddingPricesPages).find(function(path){
+        return url.pathname.endsWith(path);
+      });
+    }
+
+    function readWeddingPricesJourney(){
+      var current = new URL(window.location.href);
+      var marker = current.searchParams.get('wedding_prices_from');
+      var landing = '';
+      if (marker && current.hash === '#price') {
+        var referrer = document.referrer && new URL(document.referrer);
+        var path = referrer && referrer.origin === current.origin && weddingPage(referrer);
+        if (path && weddingPricesPages[path] === marker) landing = marker;
+        current.searchParams.delete('wedding_prices_from');
+        window.history.replaceState(window.history.state, '', current);
+      }
+      var previous;
+      try {
+        if (landing) {
+          window.sessionStorage.setItem(weddingPricesKey, JSON.stringify({
+            page: landing, expiresAt: Date.now() + 30 * 60 * 1000
+          }));
+        }
+        previous = JSON.parse(window.sessionStorage.getItem(weddingPricesKey) || 'null');
+      } catch (_error) {}
+      return {
+        landing: landing,
+        recent: previous && previous.expiresAt > Date.now() && Object.values(weddingPricesPages).includes(previous.page)
+          ? previous.page : landing
+      };
+    }
+
+    function trackWeddingPrices(){
+      function goal(page, action){
+        window.ym(${yandexMetrikaId}, 'reachGoal', 'wedding_prices_' + page + '_' + action);
+      }
+
+      function whenVisible(element, callback){
+        if (!element || !window.IntersectionObserver) return;
+        function observe(){
+          if (document.visibilityState !== 'visible') return;
+          observer.observe(element);
+        }
+        var observer = new IntersectionObserver(function(entries){
+          if (document.visibilityState !== 'visible') {
+            observer.disconnect();
+            return;
+          }
+          if (entries.some(function(entry){ return entry.intersectionRatio >= 0.5; })) {
+            observer.disconnect();
+            document.removeEventListener('visibilitychange', observe);
+            callback();
+          }
+        }, { threshold: 0.5 });
+        document.addEventListener('visibilitychange', observe);
+        observe();
+      }
+
+      var button = document.querySelector('[data-wedding-prices]');
+      if (button) {
+        var source = button.dataset.weddingPrices;
+        whenVisible(button, function(){ goal(source, 'shown'); });
+        function followPrices(event){
+          if (event.defaultPrevented || event.button > 1) return;
+          var destination = new URL(button.href);
+          destination.searchParams.set('wedding_prices_from', source);
+          button.href = destination.toString();
+          goal(source, 'click');
+        }
+        button.addEventListener('click', followPrices);
+        button.addEventListener('auxclick', followPrices);
+      }
+      if (weddingPricesJourney.landing) {
+        whenVisible(document.querySelector('#wedding-pricing-title'), function(){
+          goal(weddingPricesJourney.landing, 'opened');
+        });
+      }
+    }
     var firstTouch = null;
     var firstTouchStorageKey = 'tg_first_touch_v1';
     var firstTouchTtlMs = 30 * 24 * 60 * 60 * 1000;
@@ -229,7 +313,8 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
     }
 
     function getAcquisitionContext(){
-      return Object.assign({}, getFirstTouch().context || { channel: 'direct', landing_path: '/' });
+      return Object.assign({}, getFirstTouch().context || { channel: 'direct', landing_path: '/' },
+        weddingPricesJourney.recent ? { wedding_prices_from: weddingPricesJourney.recent } : {});
     }
 
     window.tgGetTrackingBundle = function(){
@@ -333,7 +418,7 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
                 entry_engine: context.engine || '',
                 entry_referrer_host: context.referrer_host || '',
                 entry_landing_path: context.landing_path || '/'
-              }),
+              }, context.wedding_prices_from ? { entry_wedding_prices_from: context.wedding_prices_from } : {}),
               landing_url: touch.landing_url || window.location.origin + (window.location.pathname || '/'),
               cta_code: ctaCode
             }),
@@ -425,8 +510,12 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
       }
     }, true);
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMessengerLinks);
-    else bindMessengerLinks();
+    function bindSiteTracking(){
+      trackWeddingPrices();
+      bindMessengerLinks();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindSiteTracking);
+    else bindSiteTracking();
     window.addEventListener('load', bindMessengerLinks);
   }());
 </script>`;
