@@ -47,6 +47,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const siteOrigin = "https://timurgromov.ru";
 const previewUrl = new URL(basePath, siteOrigin).toString();
 const socialImageUrl = new URL(`${basePath}images/hero-poster-desktop.jpg`, siteOrigin).toString();
+const searchTitle = "Свадебный ведущий и DJ в Москве и Подмосковье — Тимур Громов";
 const searchDescription = "Тимур Громов — свадебный ведущий в Москве и Подмосковье. Работаю с DJ. Смотрите цены на вашу дату, видео свадеб и отзывы.";
 const privacyPolicyUrl = `${basePath}privacy/`;
 const privacyConsentUrl = `${basePath}consent/`;
@@ -5965,6 +5966,7 @@ const headHtml = dedupeHeadAssetReferences(
     `<meta property="og:image" content="${socialImageUrl}" />`,
   )
   .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${previewUrl}" />`)
+  .replace(/<title>[\s\S]*?<\/title>/i, "")
   .replace(/<meta (?:name="description"|property="og:description") content="[^"]*"\s*\/?>/gi, "")
   .concat(
     `<style>
@@ -6240,6 +6242,7 @@ if (afterWeddingMusic === undefined) {
 <html lang="ru">
   <head>
     <Fragment set:html={headHtml} />
+    <title>{searchTitle}</title>
     <meta name="description" content={searchDescription} />
     <meta property="og:description" content={searchDescription} />
   </head>

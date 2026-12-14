@@ -92,23 +92,24 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
         window.ym(${yandexMetrikaId}, 'reachGoal', 'wedding_prices_' + page + '_' + action);
       }
 
-      function whenVisible(element, callback){
-        if (!element || !window.IntersectionObserver) return;
+      function whenVisible(elements, callback, threshold = 0.5){
+        var targets = Array.from(elements).filter(Boolean);
+        if (!targets.length || !window.IntersectionObserver) return;
         function observe(){
           if (document.visibilityState !== 'visible') return;
-          observer.observe(element);
+          targets.forEach(function(element){ observer.observe(element); });
         }
         var observer = new IntersectionObserver(function(entries){
           if (document.visibilityState !== 'visible') {
             observer.disconnect();
             return;
           }
-          if (entries.some(function(entry){ return entry.intersectionRatio >= 0.5; })) {
+          if (entries.some(function(entry){ return entry.isIntersecting && entry.intersectionRatio >= threshold; })) {
             observer.disconnect();
             document.removeEventListener('visibilitychange', observe);
             callback();
           }
-        }, { threshold: 0.5 });
+        }, { threshold: threshold });
         document.addEventListener('visibilitychange', observe);
         observe();
       }
@@ -116,7 +117,7 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
       var button = document.querySelector('[data-wedding-prices]');
       if (button) {
         var source = button.dataset.weddingPrices;
-        whenVisible(button, function(){ goal(source, 'shown'); });
+        whenVisible([button], function(){ goal(source, 'shown'); });
         function followPrices(event){
           if (event.defaultPrevented || event.button > 1) return;
           var destination = new URL(button.href);
@@ -128,9 +129,23 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
         button.addEventListener('auxclick', followPrices);
       }
       if (weddingPricesJourney.landing) {
-        whenVisible(document.querySelector('#wedding-pricing-title'), function(){
+        whenVisible([document.querySelector('#wedding-pricing-title')], function(){
           goal(weddingPricesJourney.landing, 'opened');
         });
+      }
+
+      var homePricing = document.querySelector('[data-wedding-pricing]');
+      if (homePricing) {
+        // Tilda renders the mobile header menu and desktop hero navigation separately.
+        var priceMenuLinks = '#t-header a[href$="#price"], #rec861352716 a[href="#price"]';
+        document.addEventListener('click', function(event){
+          if (event.target instanceof Element && event.target.closest(priceMenuLinks)) {
+            goal('home', 'click');
+          }
+        }, true);
+        whenVisible(homePricing.querySelectorAll('[data-pricing-value]'), function(){
+          goal('home', 'view');
+        }, 1);
       }
     }
     var firstTouch = null;
