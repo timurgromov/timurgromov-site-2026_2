@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "change_id": "2026-12-16-homepage-media-performance",
+  "change_kind": "hero-media",
+  "status": "passed",
+  "requested_visible_change": "Show the poster before starting the background video and keep the wedding scenario action available.",
+  "expected_visible_delta": "Device-specific WebP poster appears in the established overlay, then the original video plays.",
+  "attempt_number": 1,
+  "checked_after_last_edit": true,
+  "candidate_diff_sha256": "13e1a9511dbd49abde6cff5937eb827dd093177e9436cd02896ccc65a2e080a8",
+  "served_candidate": {
+    "url": "http://127.0.0.1:4374/",
+    "source_ref": "Astro candidate built from 42c0804 with the staged media changes",
+    "fresh_reload": true
+  },
+  "target": {
+    "surface": "https://timurgromov.ru/",
+    "state": "Anonymous homepage with autoplay",
+    "selector_or_slide_id": "#rec861352716, #hero-preload-overlay",
+    "action": "Open at top, wait for the playing state, and tap the wedding scenario button on mobile."
+  },
+  "must_remain_unchanged": [
+    "Hero composition and crop",
+    "Original video URL for each viewport",
+    "Primary scenario CTA and delivery popup"
+  ],
+  "required_viewports": [
+    "390x844",
+    "1440x900"
+  ],
+  "observations": [
+    {
+      "viewport": "390x844",
+      "viewport_source": "Codex browser override verified with inner viewport 390x844",
+      "before_signature": "hero-portrait-poster-mobile.jpg; CTA 12,783 322x43; original video plays",
+      "after_signature": "hero-portrait-poster-mobile-v2.webp; CTA 12,783 322x43; original video plays",
+      "observed_visible_result": "The preserved composition was displayed and the same video played. On mobile, the CTA opened the Telegram and MAX chooser.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Codex browser override verified with inner viewport 1440x900",
+      "before_signature": "hero-portrait-poster-desktop.jpg; CTA 977,832 308x36; original video plays",
+      "after_signature": "hero-portrait-poster-desktop-v2.webp; CTA 977,832 308x36; original video plays",
+      "observed_visible_result": "The preserved composition was displayed and the same video played. On mobile, the CTA opened the Telegram and MAX chooser.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    }
+  ]
+}

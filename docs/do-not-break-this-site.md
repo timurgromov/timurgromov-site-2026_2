@@ -142,10 +142,9 @@ Current rule:
 Exact current setup:
 
 ```ts
-const heroFirstFrameVersion = "20260618a";
-const heroPosterDesktopUrl = `${basePath}images/hero-portrait-poster-desktop.jpg?v=${heroFirstFrameVersion}`;
-const heroPosterMobileUrl = `${basePath}images/hero-portrait-poster-mobile.jpg?v=${heroFirstFrameVersion}`;
-const heroNativeVideoMarkup = `<video class="hero-native-video" muted playsinline webkit-playsinline preload="auto" poster="${heroPosterDesktopUrl}" data-desktop-src="${heroCloudDesktopVideoUrl}" data-mobile-src="${heroCloudMobileVideoUrl}" aria-hidden="true"></video>`;
+const heroPosterDesktopUrl = `${basePath}images/hero-portrait-poster-desktop-v2.webp`;
+const heroPosterMobileUrl = `${basePath}images/hero-portrait-poster-mobile-v2.webp`;
+const heroNativeVideoMarkup = `<video class="hero-native-video" muted playsinline webkit-playsinline preload="none" data-desktop-src="${heroCloudDesktopVideoUrl}" data-mobile-src="${heroCloudMobileVideoUrl}" aria-hidden="true"></video>`;
 const heroPreloadOverlay = `<div id="hero-preload-overlay" aria-hidden="true"></div>`;
 ```
 
@@ -226,8 +225,8 @@ Current hero video implementation is native, not Annex:
 - `muted`
 - `playsinline`
 - `webkit-playsinline`
-- `preload="auto"`
-- Initial desktop `src`
+- `preload="none"`
+- The device-specific `src` and poster are set when playback is scheduled.
 - `aria-hidden="true"`
 - CSS: `position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center center;`
 - Initial opacity: `0`
@@ -274,8 +273,8 @@ VPS media source checks from 2026-05-08:
 
 Current revealed-state logic:
 
-- The static native video keeps `data-desktop-src` and `data-mobile-src`; JS chooses the real `src` after the hero record exists.
-- Desktop/mobile hero videos are also preloaded in `fastFirstPaint`.
+- The static native video keeps `data-desktop-src` and `data-mobile-src`. After the selected poster decodes, two animation frames give the overlay a chance to paint before JS assigns the corresponding video source.
+- `fastFirstPaint` preloads the WebP poster for the active breakpoint and preconnects to the existing media host.
 - The native hero video is not marked `autoplay` in static HTML. JS adds autoplay and starts muted playback from `currentTime = 0` when it is ready to reveal, so the video does not advance invisibly behind the poster.
 - `heroRevealDelayMs = 60`
 - `heroMinimumPosterMs = 1600`
@@ -581,6 +580,6 @@ If Safari still refuses hero autoplay after this native setup, do not start rand
 
 1. Confirm the deployed page still uses the exact VPS media URLs above.
 2. Confirm the deployed HTML still has exactly one visible pre-video poster: `#hero-preload-overlay`.
-3. Confirm the native `<video>` still has `muted playsinline webkit-playsinline preload="auto"` and an initial desktop `src`; JS should add `autoplay` when playback starts.
+3. Confirm the native `<video>` has `muted playsinline webkit-playsinline preload="none"`. After the poster paints, check the device-specific `src` and `poster`, and confirm that JS adds `autoplay` when playback starts.
 4. Confirm `hero-video-started` is added only after `playing`, `requestVideoFrameCallback`, `canplay` plus short delay, or `timeupdate`.
 5. Test alternate delivery only after the file/header/poster checks above are still true.

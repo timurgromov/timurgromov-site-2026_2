@@ -81,9 +81,25 @@ const bodyClass = bodyAttrs.match(/\bclass=(['"])(.*?)\1/i)?.[2];
 const bodyStyle = bodyAttrs.match(/\bstyle=(['"])(.*?)\1/i)?.[2];
 const casePreviewVideoConfig = JSON.stringify(casePreviewVideoItems);
 const cleanVideoPopupConfig = JSON.stringify(cleanVideoPopupItems);
-const heroFirstFrameVersion = "20260618a";
-const heroPosterDesktopUrl = `${basePath}images/hero-portrait-poster-desktop.jpg?v=${heroFirstFrameVersion}`;
-const heroPosterMobileUrl = `${basePath}images/hero-portrait-poster-mobile.jpg?v=${heroFirstFrameVersion}`;
+const heroPosterDesktopUrl = `${basePath}images/hero-portrait-poster-desktop-v2.webp`;
+const heroPosterMobileUrl = `${basePath}images/hero-portrait-poster-mobile-v2.webp`;
+const homePhotoDerivatives = new Set([
+  "tild3039-3231-4662-b631-316438323761______267_3.png",
+  "tild3131-3339-4434-b133-363636653433____548_2.png",
+  "tild3133-3138-4363-b630-373733393665______421_vadim_bekk_1.jpg",
+  "tild3265-3930-4165-b966-623761313363____0610_1.jpg",
+  "tild3333-3330-4034-b739-303634643732__img_5382_1.jpg",
+  "tild3338-3434-4136-b166-383039616234__clipboard-image-1738.png",
+  "tild3536-6134-4431-a534-386135323839__image_3.png",
+  "tild3832-3430-4431-b333-613734313431__img_0863_1.jpg",
+  "tild3835-6631-4561-a637-323435623332__y6mmbvcd9l8_1.png",
+  "tild3836-6430-4336-a537-346361373366__image_2.png",
+  "tild6235-3633-4566-b838-633866633631__image_2_1.png",
+  "tild6361-3931-4238-b430-313839383833__img_3595_1.jpg",
+  "tild6438-3336-4438-a630-333062323534______all-654_1.png",
+  "tild6566-6162-4639-b030-376230313162_____1106_0291_1.jpg",
+  "tild6662-6530-4265-a632-353739396166__z_fdc39b13_1.jpg",
+]);
 const footerMenuElementIds = [
   "1738908769393",
   "1738908801867",
@@ -102,30 +118,13 @@ const heroPosterLayer = `<picture class="hero-poster-layer" aria-hidden="true">
     class="hero-poster-img"
     src="${heroPosterDesktopUrl}"
     alt=""
-    loading="eager"
-    fetchpriority="high"
+    loading="lazy"
     decoding="async"
   />
 </picture>`;
-const heroNativeVideoMarkup = `<video class="hero-native-video" muted playsinline webkit-playsinline preload="auto" poster="${heroPosterDesktopUrl}" data-desktop-src="${heroCloudDesktopVideoUrl}" data-mobile-src="${heroCloudMobileVideoUrl}" aria-hidden="true"></video>`;
+const heroNativeVideoMarkup = `<video class="hero-native-video" muted playsinline webkit-playsinline preload="none" data-desktop-src="${heroCloudDesktopVideoUrl}" data-mobile-src="${heroCloudMobileVideoUrl}" aria-hidden="true"></video>`;
 const heroPreloadOverlay = `<div id="hero-preload-overlay" aria-hidden="true"></div>`;
 const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" crossorigin>
-<link
-  rel="preload"
-  as="video"
-  href="${heroCloudDesktopVideoUrl}"
-  type="video/mp4"
-  media="(min-width: 640px)"
-  crossorigin
-/>
-<link
-  rel="preload"
-  as="video"
-  href="${heroCloudMobileVideoUrl}"
-  type="video/mp4"
-  media="(max-width: 639px)"
-  crossorigin
-/>
 <link
   rel="preload"
   as="image"
@@ -795,6 +794,8 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
     var heroMinimumPosterMs = 1600;
     var heroPosterStartedAt = 0;
     var heroRevealPending = false;
+    var heroPlaybackScheduled = false;
+    var heroPlaybackAllowed = false;
     var heroLoopStartSeconds = 0;
     var heroLoopEndPaddingSeconds = 0.18;
 
@@ -802,6 +803,36 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
       return window.matchMedia && window.matchMedia('(max-width: 639px)').matches
         ? '${heroCloudMobileVideoUrl}'
         : '${heroCloudDesktopVideoUrl}';
+    }
+
+    function getHeroPosterSrc() {
+      return window.matchMedia('(max-width: 639px)').matches
+        ? '${heroPosterMobileUrl}'
+        : '${heroPosterDesktopUrl}';
+    }
+
+    function scheduleHeroPlayback() {
+      if (heroPlaybackScheduled) return;
+      heroPlaybackScheduled = true;
+      var poster = new Image();
+      function afterPoster() {
+        // Give the visible poster a paint before assigning the video source.
+        window.requestAnimationFrame(function() {
+          window.requestAnimationFrame(function() {
+            heroPlaybackAllowed = true;
+            bindHeroPosterState();
+          });
+        });
+      }
+      poster.src = getHeroPosterSrc();
+      if (typeof poster.decode === 'function') {
+        poster.decode().then(afterPoster, afterPoster);
+      } else if (poster.complete) {
+        afterPoster();
+      } else {
+        poster.addEventListener('load', afterPoster, { once: true });
+        poster.addEventListener('error', afterPoster, { once: true });
+      }
     }
 
     function isHeroVideoReadyToReveal(video) {
@@ -848,7 +879,7 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
     }
 
     function playHeroVideo(video) {
-      if (!video) return;
+      if (!video || !video.getAttribute('src')) return;
       var record = document.getElementById(heroRecordId);
       var alreadyVisible = record && record.classList.contains('hero-video-started');
       if (!alreadyVisible && video.readyState >= 1 && video.currentTime > 0.05) {
@@ -880,7 +911,7 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
       video.setAttribute('muted', '');
       video.setAttribute('playsinline', '');
       video.setAttribute('webkit-playsinline', '');
-      video.setAttribute('poster', window.matchMedia('(max-width: 639px)').matches ? '${heroPosterMobileUrl}' : '${heroPosterDesktopUrl}');
+      video.setAttribute('poster', getHeroPosterSrc());
       if (video.currentSrc !== nextSrc && video.getAttribute('src') !== nextSrc) {
         video.setAttribute('src', nextSrc);
         video.load();
@@ -900,7 +931,10 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
       }
 
       if (video) {
-        prepareHeroVideo(video);
+        if (!heroPlaybackAllowed) {
+          scheduleHeroPlayback();
+          return;
+        }
         if (!video.dataset.heroPosterBound) {
           video.dataset.heroPosterBound = 'true';
           video.addEventListener('loadedmetadata', function() { playHeroVideo(video); });
@@ -919,6 +953,7 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
             playHeroVideo(video);
           });
         }
+        prepareHeroVideo(video);
         markHeroVideoStarted(video);
         return;
       }
@@ -6207,9 +6242,28 @@ const transformedBodyHtml = runtimeSafePriceBodySource
     `<!--WEDDING_LIVE_MUSIC-->${consultationCtaSectionMarkup} $1`,
   );
 
+const bodyWithRestoredImages = restoreTildaImageSources(
+  injectCasePreviewVideos(transformedBodyHtml, casePreviewVideoItems),
+).replace(/images\/([\w-]+\.(?:png|jpe?g))\b/gi, (original, filename) =>
+  homePhotoDerivatives.has(filename)
+    ? `images/${filename.replace(/\.[^.]+$/, "")}-home.webp`
+    : original,
+);
+const afterHero = bodyWithRestoredImages.indexOf(
+  ' <div id="rec',
+  bodyWithRestoredImages.indexOf('<div id="rec861352716"') + 1,
+);
+if (afterHero < 0) throw new Error("Не найден конец первого экрана");
+const bodyWithLazyPhotos = bodyWithRestoredImages.slice(0, afterHero)
+  + bodyWithRestoredImages.slice(afterHero).replace(/<img\b[^>]*>/gi, (tag) =>
+    /\sdata-original=/.test(tag) && !/\sloading=/.test(tag)
+      ? tag.replace(/^<img/i, '<img loading="lazy"')
+      : tag,
+  );
+
 const popupPhraseBodyHtml = replaceTildaText(
   replaceTildaText(
-    restoreTildaImageSources(injectCasePreviewVideos(transformedBodyHtml, casePreviewVideoItems)),
+    bodyWithLazyPhotos,
     "1738867968180",
     "Антон и Лея",
   ),
