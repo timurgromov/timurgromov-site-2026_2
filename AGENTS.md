@@ -75,3 +75,13 @@ exact pushed commit, successful deploy и fresh live-check изменённог�
 Для любой задачи, которая создаёт, изменяет, тестирует или ревьюит Telegram/MAX bot, channel, group, deep link, Mini App, WebApp, messenger CTA или support/admin flow, обязательно используй global skill `ruslan-project-workflows:telegram-surface-verify`; если personal plugin недоступен, используй локальный fallback `skills/telegram-surface-verify/SKILL.md`.
 
 Не считай messenger UX/flow проверенным без живой авторизованной сессии и реального прохождения пользовательских шагов. Если доступа к Telegram/MAX нет, назови это конкретным blocker и не заявляй, что flow проверен.
+
+## Разбор видео
+
+Для разбора видео используй `ruslan-project-workflows:watch` или
+`~/.codex/skills/watch/SKILL.md`.
+
+Watch 1.1.0. Все видео и каждый экспорт после правок проверяй через Video Understanding
+со звуком. Укажи пробелы. Одна вкладка задания. Сверяй число и ID до и после
+открытий и переходов. При избытке или неизвестном числе остановись. После зависания
+или сигнала о памяти продолжай лишь по просьбе пользователя.
