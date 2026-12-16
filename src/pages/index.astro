@@ -6272,9 +6272,14 @@ const bodyWithLazyPhotos = bodyWithRestoredImages.slice(0, afterHero)
       return tag.replace(photoSource, ' data-home-img=$1$2$1') + '<noscript>' + fallback + '</noscript>';
     });
 
+const bodyWithDeferredPersonalGallery = bodyWithLazyPhotos.replace(
+  "data-elem-id='1738917082719' data-elem-type='gallery'",
+  "data-elem-id='1738917082719' data-home-personal-gallery",
+);
+
 const popupPhraseBodyHtml = replaceTildaText(
   replaceTildaText(
-    bodyWithLazyPhotos,
+    bodyWithDeferredPersonalGallery,
     "1738867968180",
     "Антон и Лея",
   ),
@@ -6322,6 +6327,29 @@ if (afterWeddingMusic === undefined) {
     <Fragment set:html={betweenWeddingPricesAndMusic} /><WeddingLiveMusic />
     <Fragment set:html={afterWeddingMusic} />
     <script>
+      const personalGallery = document.querySelector<HTMLElement>('[data-home-personal-gallery]');
+      const personalPopup = document.querySelector('[data-tooltip-hook="#popup:about-timur"]');
+      const personalArtboard = personalGallery?.closest<HTMLElement>('.t396__artboard');
+      const personalRecordId = personalArtboard?.dataset.artboardRecid;
+
+      if (personalGallery && personalPopup && personalArtboard && personalRecordId) {
+        const initializeGallery = () => {
+          if (!personalPopup.classList.contains('t-popup_show') || !personalArtboard.classList.contains('rendered')) return;
+
+          observer.disconnect();
+          personalGallery.dataset.elemType = 'gallery';
+          const tilda = window as Window & {
+            t396_addGallery(artboard: HTMLElement, element: HTMLElement, recordId: string): void;
+          };
+          tilda.t396_addGallery(personalArtboard, personalGallery, personalRecordId);
+        };
+
+        const observer = new MutationObserver(initializeGallery);
+        observer.observe(personalPopup, { attributes: true, attributeFilter: ['class'] });
+        observer.observe(personalArtboard, { attributes: true, attributeFilter: ['class'] });
+        initializeGallery();
+      }
+
       // Observe the Tilda elements after the legacy layout gets a chance to scale.
       requestAnimationFrame(() => {
         const photos = document.querySelectorAll<HTMLElement>('[data-home-img], [data-home-background]');

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "change_id": "2026-12-16-personal-gallery-opening",
+  "change_kind": "hero-slider",
+  "status": "passed",
+  "requested_visible_change": "Галерея должна появляться при открытии окна «Немного личного» и переключаться прежними стрелками.",
+  "expected_visible_delta": "До открытия окна нет инициализированных слайдов и сетевых запросов фотографий этой галереи. При открытии появляется исходная галерея с первым кадром.",
+  "attempt_number": 1,
+  "checked_after_last_edit": true,
+  "candidate_diff_sha256": "e5885e9c19575b8e4f51dd3e0903ba03f2c8f7170d37753e83cc9319ebc052b9",
+  "served_candidate": {
+    "url": "http://127.0.0.1:4619/",
+    "source_ref": "4f38df5 + staged candidate",
+    "fresh_reload": true
+  },
+  "target": {
+    "surface": "/",
+    "state": "Главная, закрытое окно, затем открытая галерея «Немного личного».",
+    "selector_or_slide_id": "#rec862626544 [data-elem-id='1738917082719']",
+    "action": "Нажать «тут», перейти на следующий кадр, закрыть и снова открыть окно."
+  },
+  "must_remain_unchanged": [
+    "Состав галереи и исходные изображения",
+    "Внешний вид окна",
+    "Закрытие и повторный показ"
+  ],
+  "required_viewports": [
+    "390x844",
+    "1440x900"
+  ],
+  "observations": [
+    {
+      "viewport": "390x844",
+      "viewport_source": "Codex browser override 390x844, replay in Chromium and WebKit.",
+      "before_signature": "closed popup already contains 21 slide nodes; gallery box 329x293 when open",
+      "after_signature": "closed popup contains 0 slide nodes; gallery box 329x293 when open; 21 slide nodes, active index 1, next index 2",
+      "observed_visible_result": "Галерея появилась после открытия, следующий кадр виден, при повторном открытии сохраняется последний выбранный кадр.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Codex browser override 1440x900, replay in Chromium and WebKit.",
+      "before_signature": "closed popup already contains 21 slide nodes; gallery box 576x420 when open",
+      "after_signature": "closed popup contains 0 slide nodes; gallery box 576x420 when open; 21 slide nodes, active index 1, next index 2",
+      "observed_visible_result": "Галерея появилась после открытия, следующий кадр виден, при повторном открытии сохраняется последний выбранный кадр.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    }
+  ],
+  "comparison_review": {
+    "variants_shown": 0,
+    "selected_variant": "",
+    "owner_approval_reference": ""
+  }
+}

@@ -358,6 +358,8 @@ On the homepage, local raster photos after the Hero are exposed to the
 browser near the viewport. Keep the viewport observer, raster background
 fallback and the no-JavaScript image sources together. The native Hero
 poster and the image slots inside the Tilda layout keep their geometry.
+The `Немного личного` gallery (`rec862626544`, element `1738917082719`)
+uses Tilda's own gallery initializer once its popup is shown.
 
 ## Case Preview Hover Rule
 
