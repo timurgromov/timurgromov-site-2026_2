@@ -6255,11 +6255,22 @@ const afterHero = bodyWithRestoredImages.indexOf(
 );
 if (afterHero < 0) throw new Error("Не найден конец первого экрана");
 const bodyWithLazyPhotos = bodyWithRestoredImages.slice(0, afterHero)
-  + bodyWithRestoredImages.slice(afterHero).replace(/<img\b[^>]*>/gi, (tag) =>
-    /\sdata-original=/.test(tag) && !/\sloading=/.test(tag)
-      ? tag.replace(/^<img/i, '<img loading="lazy"')
-      : tag,
-  );
+  + bodyWithRestoredImages.slice(afterHero)
+    .replace(/<(?:div|a)\b[^>]*\sstyle=["'][^>]*>/gi, (tag) => {
+      const photoBackground = /background-image:\s*url\('((?:[^'()]*\/)?images\/[\w.-]+\.(?:avif|webp|jpe?g|png))'\)/i;
+      if (!photoBackground.test(tag)) return tag;
+      return tag.replace(photoBackground, "--tg-home-photo:url('$1')")
+        .replace(/^(<\w+)/, "$1 data-home-background");
+    })
+    .replace(/<img\b[^>]*>/gi, (tag) => {
+      if (!/\sdata-original=/.test(tag)) return tag;
+      const photoSource = /\ssrc=(["'])((?:[^"'()]*\/)?images\/[\w.-]+\.(?:avif|webp|jpe?g|png))\1/i;
+      if (!photoSource.test(tag) || /\ssrcset=/.test(tag)) {
+        return /\sloading=/.test(tag) ? tag : tag.replace(/^<img/i, '<img loading="lazy"');
+      }
+      const fallback = /\sloading=/.test(tag) ? tag : tag.replace(/^<img/i, '<img loading="lazy"');
+      return tag.replace(photoSource, ' data-home-img=$1$2$1') + '<noscript>' + fallback + '</noscript>';
+    });
 
 const popupPhraseBodyHtml = replaceTildaText(
   replaceTildaText(
@@ -6299,10 +6310,45 @@ if (afterWeddingMusic === undefined) {
     <title>{searchTitle}</title>
     <meta name="description" content={searchDescription} />
     <meta property="og:description" content={searchDescription} />
+    <noscript>
+      <style is:inline>
+        img[data-home-img] { display: none !important; }
+        [data-home-background] { background-image: var(--tg-home-photo) !important; }
+      </style>
+    </noscript>
   </head>
   <body class={bodyClass} style={bodyStyle}>
     <Fragment set:html={beforeWeddingPrices} /><WeddingDatePricing />
     <Fragment set:html={betweenWeddingPricesAndMusic} /><WeddingLiveMusic />
     <Fragment set:html={afterWeddingMusic} />
+    <script>
+      // Observe the Tilda elements after the legacy layout gets a chance to scale.
+      requestAnimationFrame(() => {
+        const photos = document.querySelectorAll<HTMLElement>('[data-home-img], [data-home-background]');
+
+        const loadPhoto = (photo: HTMLElement) => {
+          if (photo instanceof HTMLImageElement && photo.dataset.homeImg) {
+            photo.src = photo.dataset.homeImg;
+          } else {
+            photo.style.backgroundImage = 'var(--tg-home-photo)';
+          }
+        };
+
+        if (!('IntersectionObserver' in window)) {
+          photos.forEach(loadPhoto);
+          return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const photo = entry.target as HTMLElement;
+            loadPhoto(photo);
+            observer.unobserve(photo);
+          }
+        }, { rootMargin: '280px 0px' });
+        photos.forEach((photo) => observer.observe(photo));
+      });
+    </script>
   </body>
 </html>

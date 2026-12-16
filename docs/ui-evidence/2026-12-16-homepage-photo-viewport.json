@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "change_id": "2026-12-16-homepage-photo-viewport",
+  "change_kind": "homepage-photo-loading",
+  "status": "passed",
+  "requested_visible_change": "Показать фото нижних секций при приближении к экрану и сохранить кнопку первого экрана.",
+  "expected_visible_delta": "В начале фон далёкой секции не загружен, при её появлении фото отрисовано в прежней геометрии.",
+  "attempt_number": 1,
+  "checked_after_last_edit": true,
+  "candidate_diff_sha256": "c0c3147233e27cb8e9a95259238bea563d3768bd1c6990e0e165d598f076cb65",
+  "served_candidate": {
+    "url": "http://127.0.0.1:4619/",
+    "source_ref": "1e62003 + staged candidate",
+    "fresh_reload": true
+  },
+  "target": {
+    "surface": "/",
+    "state": "Первое открытие, затем приближение к фото.",
+    "selector_or_slide_id": "rec861547217 / 1738753610327",
+    "action": "Открыть начало страницы, затем перейти к секции «Почему ваша свадьба пройдёт безупречно»."
+  },
+  "must_remain_unchanged": [
+    "Геометрия Hero и постер",
+    "Имена и координаты кнопок",
+    "Фотография и раскладка нижнего блока"
+  ],
+  "required_viewports": [
+    "390x844",
+    "1440x900"
+  ],
+  "observations": [
+    {
+      "viewport": "390x844",
+      "viewport_source": "Codex browser override, inner dimensions 390x844, replay in Chromium and WebKit.",
+      "before_signature": "far photo y=3046, box=391x828, computed background present at initial viewport; hero CTA=12,783,322,43",
+      "after_signature": "far photo y=3046, box=391x828, background initially none, expected photo returns HTTP 200 on scroll; hero CTA=12,783,322,43",
+      "observed_visible_result": "Те же фон и геометрия после прокрутки, стартовые координаты кнопки сохранены. На 390 × 844 окно выбора контакта открывается.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Codex browser override, inner dimensions 1440x900, replay in Chromium and WebKit.",
+      "before_signature": "far photo y=3212, box=1440x685, computed background present at initial viewport; hero CTA=977,832,308,36",
+      "after_signature": "far photo y=3212, box=1440x685, background initially none, expected photo returns HTTP 200 on scroll; hero CTA=977,832,308,36",
+      "observed_visible_result": "Те же фон и геометрия после прокрутки, стартовые координаты кнопки сохранены. На 390 × 844 окно выбора контакта открывается.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    }
+  ],
+  "comparison_review": {
+    "variants_shown": 0,
+    "selected_variant": "",
+    "owner_approval_reference": ""
+  }
+}

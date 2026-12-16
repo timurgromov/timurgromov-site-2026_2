@@ -354,6 +354,11 @@ The active popups are custom lightweight popups, not Tilda mp4 popups.
 
 The Tilda export can leave 20px lazy placeholders in `src` and keep the real image in `data-original`. On horizontal Zero Block carousels this can remain blurry if Tilda lazy loading misses the element. `src/pages/index.astro` restores `src` from `data-original` for local `__resize__20x__` images at build time; do not remove this unless the lazy-loading behavior is replaced and checked in Chrome and Safari.
 
+On the homepage, local raster photos after the Hero are exposed to the
+browser near the viewport. Keep the viewport observer, raster background
+fallback and the no-JavaScript image sources together. The native Hero
+poster and the image slots inside the Tilda layout keep their geometry.
+
 ## Case Preview Hover Rule
 
 The case portfolio block is `rec862347176`. Its native preview videos are injected into the original Tilda shape elements `1738859374619`, `1738861518577`, `1738862757939`, and `1738863568198`.
