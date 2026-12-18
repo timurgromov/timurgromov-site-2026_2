@@ -1,6 +1,6 @@
 ---
 name: smart-vps-deploy
-version: 1.1.0
+version: 1.2.0
 source: Tamplates/skills/smart-vps-deploy/SKILL.md
 description: Use when deploying or preparing a small web project on VPS/Docker, adding deploy scripts, fixing production release flow, adding deploy modes, health checks, runtime passport, or preventing manual one-off server patches.
 ---
@@ -11,7 +11,7 @@ Use this skill for reproducible VPS/Docker deploys.
 
 ## Source Preset
 
-Use `DEPLOY_TEMPLATE.md` version `1.1.0` as the deploy preset. Preserve its
+Use `DEPLOY_TEMPLATE.md` version `1.2.0` as the deploy preset. Preserve its
 `Version:` and source identity in exact project copies; adapt project-specific
 deploy files to the real stack instead of copying the preset blindly.
 
@@ -34,7 +34,7 @@ deploy files to the real stack instead of copying the preset blindly.
   upload, build (or stable pull), checks and total. Warm-cache rebuilds of one
   commit are cache evidence, not proof of end-to-end release savings.
 
-- Release retention v1.0: follow the preset: verified GitHub tag/artifact, active + one known-good rollback per surface, scoped automatic post-check pruning under the deploy lock; unique data requires verified private off-host recovery.
+- Release retention v1.1: follow the preset: verified GitHub tag/artifact, active + one known-good rollback per surface, scoped automatic post-check pruning under the deploy lock; unique data requires one local DB recovery copy and encrypted off-host seven daily/four weekly snapshots. Use `templates/backup/README.md` and verify restore before pruning.
 
 ## Workflow
 
