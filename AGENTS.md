@@ -37,14 +37,12 @@ dependency с acceptance criteria. Не создавай `TASKS-*`, `TASKS_*`, `
 `BACKLOG`, `ROADMAP` или phase-plan без явного запроса owner; одобренный
 отдельный план свяжи из `TASKS.md`.
 
-UI route: `product-design-ux`; затем по задаче `design-atlas`/`frontend-design`/
-`web-interface-guidelines`; новый admin/CRM/dashboard без direction —
-`ui-ux-pro-max`. Existing Hero/slider/crop visible delta — `ui-change-proof`
-with rendered exact-diff evidence; responsive —
-`frontend-responsive-layout-audit` + `responsive-qa-gate`; acceptance —
-`web-ui-verify`. Не мигрируй static/vanilla ради 21st/React/Tailwind.
-Только в React+Tailwind/shadcn 21st MCP/`21st-ai` допустим после brief при
-`get_usage.aiGenerationEnabled=true`; generated HTML не production code.
+UI route v1.5: `product-design-ux`/`marketing-launch` → контент/карта страниц + SEO по цели → `design-atlas`.
+15–25 refs; 6–8 shortlist; журнал; 6+ отрисованных направлений, ссылки; жди выбора/явной делегации.
+Motion до кода; `frontend-design`; admin/CRM/dashboard — `ui-ux-pro-max`.
+21st MCP/CLI; `aiGenerationEnabled` → `21st-ai`; generated HTML — draft.
+QA: `web-interface-guidelines`, `frontend-responsive-layout-audit` + `responsive-qa-gate`, `web-ui-verify`; `ui-change-proof`.
+Commercial: lead/event → deploy/live.
 
 Browser lifecycle v1.1: research делай через filesystem/task tools/web-search.
 Для UI QA сначала используй открытый встроенный browser Codex; отдельный browser — один
