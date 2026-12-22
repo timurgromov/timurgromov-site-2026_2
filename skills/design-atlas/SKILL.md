@@ -1,11 +1,11 @@
 ---
 name: design-atlas
-description: Interview the owner before a new site or redesign and resume an existing brief. Explore at least six rendered visual directions for a new website, landing page, interface or substantial redesign using relevant references and catalogs. Use before implementation when direction is open, including with ui-ux-pro-max.
+description: Interview the owner before a new site or redesign and resume an existing brief. Show MotionSites examples before mockups and code, including new hero scenes and delegated design. Explore at least six rendered visual directions for a new website, landing page, interface or substantial redesign using relevant references and catalogs. Use before implementation when direction is open, including with ui-ux-pro-max.
 ---
 
 # Design Atlas
 
-Version: 0.13.0
+Version: 0.14.0
 
 Turn reference material into a small, explicit design decision — not a collage
 of fashionable components. Use after `product-design-ux` and before
@@ -28,13 +28,12 @@ Do not make the owner curate the research or approve a shortlist.
 
 For website requests including continuations, first follow [Site interview](references/site-interview.md) with product-design-ux.
 Recover the brief, resolve unknowns with the owner, confirm or record delegation and recommend a model per stage. Do not start design on an unanswered brief.
-For a precise fix keep the approved direction. The first design set comes after the conversation.
+For a precise fix keep the approved direction. For a new website, landing page, substantial redesign or new hero/scene in an existing site, follow [MotionSites](references/motionsites.md) after the brief in every mode. Independently search, inspect and **send 3–5 direct examples in chat before mockups or code**, even when delegated. Explain each technique and its use, recommend one and record the message in the selection log. A private list does not count.
 
 ## Start with the choice the owner will see
 
 For an open visual direction, read [Design sources and owner choice](references/design-sources.md)
-with the eleven ordered resources and the chat decision format. Make the
-first user-facing design result a **set of at least six rendered directions**
+with the eleven ordered resources and the chat decision format. After sharing the references, render a **set of at least six rendered directions**
 with one recommendation, concrete inspected direct reference links and relevant
 catalog links. Use the actual product content. Give meaningful alternatives for
 composition, typography, palette, icons, imagery and UI blocks. Do the source

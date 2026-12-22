@@ -1,6 +1,6 @@
 # Website design contour
 
-Version: 1.2.0 (2026-12-22)
+Version: 1.3.0 (2026-12-22)
 
 One pipeline, distinct skills. No skill is the whole process. Each owns one
 decision, hands over a concrete artifact and does not redo upstream work.
@@ -10,7 +10,7 @@ decision, hands over a concrete artifact and does not redo upstream work.
 Start at the [owner interview](site-interview.md) for a new site, landing, redesign or continuation. Read known facts, recommend the selector for this stage, ask targeted questions, collect or offer references, record confirmation or delegated decisions and hand off a concrete prompt. No visual production before that decision. Preserve approved choices when resuming.
 
 `project-bootstrap` + `product-design-ux` + `marketing-launch` (when commercial) →
-content/page structure and conditional SEO → `design-atlas` → [owner chooses] →
+content/page structure and conditional SEO → `design-atlas` → [MotionSites](motionsites.md) in chat (3–5 direct examples before mockups and code, even when delegated) → rendered directions → [owner chooses] →
 motion contract when needed → `frontend-design` → shared QA evidence →
 commercial release acceptance when applicable → GitHub/deploy/live verification →
 `marketing-launch` / `seo-growth-operator` learning loop.
@@ -27,6 +27,7 @@ pick hosting and runtime constraints before implementation. Apply
 |---|---|---|---|---|
 | 0. Interview, brief and offer | `product-design-ux` + `marketing-launch` for offer/funnel | business goal, audience, traffic temperature, current page, constraints | one job, primary action, success event, one primary CTA, funnel fit, states | `UX.md` decision frame + brief. No visual style chosen yet. |
 | 1. Structure, content and discovery | `product-design-ux`, `marketing-launch` for commercial copy, `seo-growth-operator` when search acquisition matters | offer, verified facts/assets, customer objections, search intent when applicable | page/section map, real headline/CTA/trust proof, content gaps, internal navigation, target URLs and indexability for search pages, first-screen resource budget | `UX.md` + `MARKETING.md` / SEO decisions as applicable; one common content brief for all visual directions. |
+| 1a. MotionSites | `design-atlas` | brief or delegation | 3–5 direct links in chat with applications and one recommendation before any mockups or code | [Record delivery](motionsites.md). No source approval round. |
 | 2. Evidence | `design-atlas` | brief; Lapa Ninja, Refero Styles, Mobbin, 21st, Google Fonts/Fontshare, icons; competitors as functional benchmark | 15–25 actually opened references, ≥3 source classes, ≥half visual references outside the product category, ≥3 outside-category whole pages/app screens; plus ≥3 same-category non-competitor visual refs; max 3 direct competitors and ≤1/3; source coverage with role/category; what to take/reject | `selection-log.md` + links. |
 | 3. Candidate fuel | `ui-ux-pro-max` (library); `21st` only for React+Tailwind/shadcn search; `ux recommend` optional local corpus | the brief and the evidence | palette, type pair, UI pattern and anti-pattern candidates; names the trade-offs; does not force one style or a smaller set | candidate tokens, patterns and anti-patterns recorded in the log. |
 | 4. Art direction & six-way set | `design-atlas` (with `frontend-design` craft rules) | evidence, candidates, actual copy | **at least six rendered directions**, genuinely different in ≥2 axes: composition, typography, palette, imagery, density; each: name, concept, HEX palette, type pair, image treatment, key UI block, biggest risk, evidence; plus score and one recommendation | a single set shown to the owner. No source/shortlist/palette approval questions before this set. |

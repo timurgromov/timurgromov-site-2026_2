@@ -3,6 +3,10 @@
 Date:
 Status: pending owner choice | chosen on <date>
 
+## MotionSites before mockups and code
+
+Chat date / scope / direct links / observed motion or still / application and exclusions / recommendation / owner choice or delegation / fallback reason if applicable. Record actual delivery per [MotionSites](motionsites.md).
+
 This is evidence for one design decision, not a task list. Count only pages or
 style cards you opened and actually looked at. A catalog entry, search result
 or article listing is a lead, not an inspected reference.

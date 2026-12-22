@@ -1,6 +1,6 @@
 # Design sources and owner choice
 
-Version: 1.4.0
+Version: 1.5.0
 
 Use this catalog during exploration in [Design Atlas](../SKILL.md). The order
 is a browsing guide. Search only the sources relevant to the brief and current
@@ -51,7 +51,7 @@ item URLs, screenshots or claims of viewing paywalled material.
 
 ## What the owner sees in chat
 
-Present one concise decision pack with actual previews and links. Adapt the
+For websites, first send the [MotionSites examples](motionsites.md) in chat before mockups and code, including delegated work. Then present one concise decision pack with actual previews and links. Adapt the
 rows to the product. Give alternatives for each material open choice, pair
 choices that work together, and offer a recommended combination. If a category
 is already approved or irrelevant, indicate that when presenting the options.
