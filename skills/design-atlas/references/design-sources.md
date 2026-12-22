@@ -1,6 +1,6 @@
 # Design sources and owner choice
 
-Version: 1.3.0
+Version: 1.4.0
 
 Use this catalog during exploration in [Design Atlas](../SKILL.md). The order
 is a browsing guide. Search only the sources relevant to the brief and current
@@ -73,10 +73,14 @@ when applicable. Always attach the clickable source URLs and the relevant
 browsing-catalog links so the owner can inspect or bring another example.
 
 State the recommendation and what makes it suitable for the user and task.
-Ask the owner to choose A, B, combine specific choices, supply another
+Ask the owner to choose from the full set, combine specific choices, supply another
 reference or explicitly delegate the decision. A general request to build a
 website is not explicit delegation of the visual choice. Keep the decision
 pending until the owner responds, then record the choice and build.
+
+## Additional sources for expressive sites
+
+For a distinctive composition, inspect whole sites via [Godly](https://godly.design/) and [Awwwards](https://www.awwwards.com/). Use [Dribbble](https://dribbble.com/) and [Pinterest](https://www.pinterest.com/) for details and [MotionSites](https://motionsites.ai/) for motion. Record the direct example, observed behaviour and limitations. Do not count galleries as sites or infer interaction from a still. [Taste Skill](https://www.tasteskill.dev/) is an optional comparison on the same brief. Keep [Impeccable](https://impeccable.style/docs/detector/) after manual review.
 
 ## From approved direction to living design
 

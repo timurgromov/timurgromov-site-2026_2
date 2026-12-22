@@ -1,11 +1,11 @@
 ---
 name: design-atlas
-description: Explore at least six rendered visual directions for a new website, landing page, interface or substantial redesign using relevant references and catalogs. Use before implementation when direction is open, including with ui-ux-pro-max.
+description: Interview the owner before a new site or redesign and resume an existing brief. Explore at least six rendered visual directions for a new website, landing page, interface or substantial redesign using relevant references and catalogs. Use before implementation when direction is open, including with ui-ux-pro-max.
 ---
 
 # Design Atlas
 
-Version: 0.12.0
+Version: 0.13.0
 
 Turn reference material into a small, explicit design decision — not a collage
 of fashionable components. Use after `product-design-ux` and before
@@ -23,6 +23,12 @@ the evidence scan, scorecard, six-direction set and the motion pass; start from 
 `web-ui-verify`, `responsive-qa-gate` and `ui-change-proof` validate; and
 `marketing-launch` supplies the offer/funnel frame and later the measurement.
 Do not make the owner curate the research or approve a shortlist.
+
+## Interview before visual work
+
+For website requests including continuations, first follow [Site interview](references/site-interview.md) with product-design-ux.
+Recover the brief, resolve unknowns with the owner, confirm or record delegation and recommend a model per stage. Do not start design on an unanswered brief.
+For a precise fix keep the approved direction. The first design set comes after the conversation.
 
 ## Start with the choice the owner will see
 
@@ -184,7 +190,7 @@ rendering. Do not ask the owner to approve sources, choose candidates before
 rendering, choose a palette or approve a type pair. Do not turn internal
 checkpoints into homework.
 
-Stop for the owner once: after a complete set of **at least six rendered
+Within this visual selection stage stop for the owner once: after a complete set of **at least six rendered
 directions** is ready. Show the set with the recommendation, trade-offs and
 sources. If the owner asks for more, add new directions and keep the previous
 favourite available. If the owner delegates the visual choice, proceed with the
@@ -252,7 +258,7 @@ invent a new dashboard for it.
 Keep motion out of the static direction choice. Record "no motion" if no meaningful motion is needed; do not start a second research pass for routine transitions. For an open meaningful motion decision, after the owner chooses and
 before implementation, run a short motion pass: open 3–5 references for
 behaviour, choose three to five motions (or "no motion"), and show the owner
-two options or none. Record purpose, trigger, duration, easing, interruption,
+two options or none. For Cinematic use [scene direction](references/cinematic.md) instead of the usual pair. Record purpose, trigger, duration, easing, interruption,
 `prefers-reduced-motion` and the performance budget in the selection log.
 Prefer CSS or IntersectionObserver; add a library only for a concrete need.
 Verify on mobile and with reduced motion.

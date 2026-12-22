@@ -1,11 +1,13 @@
 # Website design contour
 
-Version: 1.1.0 (2026-12-21)
+Version: 1.2.0 (2026-12-22)
 
 One pipeline, distinct skills. No skill is the whole process. Each owns one
 decision, hands over a concrete artifact and does not redo upstream work.
 
 ## Route
+
+Start at the [owner interview](site-interview.md) for a new site, landing, redesign or continuation. Read known facts, recommend the selector for this stage, ask targeted questions, collect or offer references, record confirmation or delegated decisions and hand off a concrete prompt. No visual production before that decision. Preserve approved choices when resuming.
 
 `project-bootstrap` + `product-design-ux` + `marketing-launch` (when commercial) →
 content/page structure and conditional SEO → `design-atlas` → [owner chooses] →
@@ -23,13 +25,13 @@ pick hosting and runtime constraints before implementation. Apply
 
 | Stage | Lead | Inputs | What it owns | Output / gate |
 |---|---|---|---|---|
-| 0. Brief and offer | `product-design-ux` + `marketing-launch` for offer/funnel | business goal, audience, traffic temperature, current page, constraints | one job, primary action, success event, one primary CTA, funnel fit, states | `UX.md` decision frame + brief. No visual style chosen yet. |
+| 0. Interview, brief and offer | `product-design-ux` + `marketing-launch` for offer/funnel | business goal, audience, traffic temperature, current page, constraints | one job, primary action, success event, one primary CTA, funnel fit, states | `UX.md` decision frame + brief. No visual style chosen yet. |
 | 1. Structure, content and discovery | `product-design-ux`, `marketing-launch` for commercial copy, `seo-growth-operator` when search acquisition matters | offer, verified facts/assets, customer objections, search intent when applicable | page/section map, real headline/CTA/trust proof, content gaps, internal navigation, target URLs and indexability for search pages, first-screen resource budget | `UX.md` + `MARKETING.md` / SEO decisions as applicable; one common content brief for all visual directions. |
 | 2. Evidence | `design-atlas` | brief; Lapa Ninja, Refero Styles, Mobbin, 21st, Google Fonts/Fontshare, icons; competitors as functional benchmark | 15–25 actually opened references, ≥3 source classes, ≥half visual references outside the product category, ≥3 outside-category whole pages/app screens; plus ≥3 same-category non-competitor visual refs; max 3 direct competitors and ≤1/3; source coverage with role/category; what to take/reject | `selection-log.md` + links. |
 | 3. Candidate fuel | `ui-ux-pro-max` (library); `21st` only for React+Tailwind/shadcn search; `ux recommend` optional local corpus | the brief and the evidence | palette, type pair, UI pattern and anti-pattern candidates; names the trade-offs; does not force one style or a smaller set | candidate tokens, patterns and anti-patterns recorded in the log. |
 | 4. Art direction & six-way set | `design-atlas` (with `frontend-design` craft rules) | evidence, candidates, actual copy | **at least six rendered directions**, genuinely different in ≥2 axes: composition, typography, palette, imagery, density; each: name, concept, HEX palette, type pair, image treatment, key UI block, biggest risk, evidence; plus score and one recommendation | a single set shown to the owner. No source/shortlist/palette approval questions before this set. |
 | 5. Owner choice | owner | the complete six-direction set | chooses, mixes or delegates | one selected direction recorded with its sources and tokens; then plan meaningful motion and build. |
-| 6. Motion and interaction | `design-atlas` motion pass, then `frontend-design` | selected direction | decide motion before production implementation when it affects layout, navigation or loading; 3–5 opened behaviour references, 3–5 motions or "no motion", 2 options for a meaningful open motion decision, purpose/trigger/duration/easing/interruption, `prefers-reduced-motion`, performance budget; validate an interactive prototype for a materially uncertain primary flow | owner choice or delegated contract; record "no motion" for sites that need none. |
+| 6. Motion and interaction | `design-atlas` motion pass, then `frontend-design` | selected direction | decide motion before production implementation when it affects layout, navigation or loading; 3–5 opened behaviour references, 3–5 motions or "no motion", 2 options for a meaningful open motion decision or 3 stories for [Cinematic](cinematic.md), purpose/trigger/duration/easing/interruption, `prefers-reduced-motion`, performance budget; validate an interactive prototype for a materially uncertain primary flow | owner choice or delegated contract; record "no motion" for sites that need none. |
 | 7. Build | `frontend-design` | selected direction, content brief, motion contract, existing design system, `ui-ux-pro-max` patterns | component hierarchy, spacing, type scale, tokens, states, responsive composition, real copy, delivery constraints | implementation consistent with the chosen direction; implement analytics events and technical SEO specified in the brief. |
 | 8. Quality gates | `web-interface-guidelines`; `Impeccable` detector for important screens; `web-ui-verify`; `responsive-qa-gate`; `ui-change-proof` where a visible delta is requested; `frontend-responsive-layout-audit` | built screen + contract | one shared target/viewport/action record, semantic/state/accessibility review, mechanical viewport sweep, real browser acceptance, before/after signatures when required | reuse valid evidence from the same candidate; run distinct checks once; `Visual verification` after live observation. |
 | 9. Release acceptance | `marketing-launch` for commercial sites + project release workflow | checked candidate, offer, event map, expected recipient | verify CTA/contact/form through its actual destination, confirmation/error and received test lead or equivalent authorized evidence, event/attribution, public SEO readiness and performance as applicable; GitHub/deploy/live checks | record each result and any blocker; no claim that an unverified submission or conversion works. |
@@ -76,7 +78,7 @@ pick hosting and runtime constraints before implementation. Apply
 
 ## Handoff packet
 
-Keep one compact record: linked brief/decision frame, page/content and SEO decisions when applicable, selection log, six
+Keep interview status, model recommendation, Classic / Premium / Cinematic, scope of delegation, missing inputs and next owner decision with the brief. Keep one compact record: linked brief/decision frame, page/content and SEO decisions when applicable, selection log, six
 rendered previews, chosen direction, HEX palette, font families, icon/imagery
 treatment, motion decision (or "no motion"), shared acceptance and commercial release results, verified deployment and the next
 unresolved question. Link it; do not paste the whole research into `AGENTS.md`.

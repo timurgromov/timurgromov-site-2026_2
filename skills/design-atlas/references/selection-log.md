@@ -9,6 +9,12 @@ or article listing is a lead, not an inspected reference.
 
 ## Brief and decision frame
 
+- [interview](site-interview.md) status and source of confirmation:
+- known / delegated (scope) / assumed / missing / next decision:
+- reference preferences, exclusions and agent sourcing:
+- Classic / Premium / Cinematic, purpose and model recommendation per stage:
+- working prompt or link to UX.md:
+
 - user and job:
 - traffic temperature: cold / warm
 - primary action and success event:
@@ -103,6 +109,11 @@ owner sees the complete set, not the research homework.
 - purpose, trigger, duration, easing, interruption:
 - `prefers-reduced-motion` fallback:
 - performance budget / measurement:
+
+For Cinematic follow [scene direction](cinematic.md). Document the selected story and approval or delegation.
+
+| Progress | Camera / layers / media | Readable copy + CTA | Reverse + mobile fallback | Observed result |
+|---|---|---|---|---|
 
 ## Comprehension check after the choice, before scaling
 
