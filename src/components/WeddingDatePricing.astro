@@ -165,6 +165,11 @@ const items = ['Подготовка программы и тайминга', '�
       try { input.showPicker?.(); } catch { /* keep native input behaviour */ }
     };
 
+    const pickerControl = input.closest('.seasonal-pricing-picker__control');
+    input.addEventListener('pointerdown', () => pickerControl?.classList.add('pointer-focus'));
+    input.addEventListener('blur', () => pickerControl?.classList.remove('pointer-focus'));
+    input.addEventListener('keydown', () => pickerControl?.classList.remove('pointer-focus'));
+
     input.addEventListener('input', update);
     input.addEventListener('change', update);
     input.addEventListener('click', openDatePicker);
