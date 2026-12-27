@@ -1,6 +1,7 @@
 ---
 import { renderWeddingPricesCta } from "../../site/wedding-prices-cta";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import WeddingBudgetEstimate from "../../components/WeddingBudgetEstimate.astro";
 import CalculatorCtaPair from "../../components/CalculatorCtaPair.astro";
 import WeddingArticleHero from "../../components/WeddingArticleHero.astro";
 import WeddingArticleIntro from "../../components/WeddingArticleIntro.astro";
@@ -24,8 +25,8 @@ const articlesHref = `${homeHref}articles/`;
 const planHref = `${homeHref}articles/plan-podgotovki-k-svadbe/`;
 const pageUrl = new URL(`${homeHref}articles/byudzhet-svadby-v-moskve/`, "https://timurgromov.ru").toString();
 const socialImageUrl = new URL(`${homeHref}images/scenario-hero-host-bw-source.jpg`, "https://timurgromov.ru").toString();
-const pageTitle = "Бюджет свадьбы в Москве: как рассчитать смету без сюрпризов | Тимур Громов";
-const pageDescription = "Как собрать бюджет свадьбы в Москве и Подмосковье: структура сметы, приоритеты пары, скрытые доплаты и бесплатный Калькулятор мероприятий для расчёта свадебного бюджета.";
+const pageTitle = "Бюджет свадьбы в Москве — пример сметы и калькулятор | Тимур Громов";
+const pageDescription = "Пример сметы на свадьбу в Москве на 40 человек. Пересчитайте расходы по числу гостей, цене меню и минимальному заказу ресторана. Проверьте доплаты и резерв.";
 const expertConversionMarkup = renderExpertConversionContour({
   basePath: homeHref,
   entrypoint: "wedding_budget",
@@ -137,7 +138,8 @@ const breadcrumbSchema = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Бюджет свадьбы: из чего складывается смета и как её рассчитать",
+  headline: "Как рассчитать бюджет свадьбы в Москве",
+  dateModified: "2026-12-27",
   description: pageDescription,
   mainEntityOfPage: pageUrl,
   author: { "@type": "Person", name: "Тимур Громов", url: "https://timurgromov.ru/" },
@@ -167,12 +169,10 @@ const articleSchema = {
       meta="Ведущий · Москва и Московская область"
       testId="wedding-budget-hero"
     >
-      <h1 slot="title">Бюджет свадьбы: <em>из чего складывается смета</em> и как её рассчитать</h1>
+      <h1 slot="title">Как рассчитать <em>бюджет свадьбы</em> в Москве</h1>
       <Fragment slot="lead">
-          Нет одной суммы, которая подойдёт всем. На бюджет влияют формат,
-          количество гостей, площадка, команда и то, что важно именно вам.
-          Поэтому лучше сразу посчитать свою свадьбу, а не ориентироваться на
-          чужие цифры.
+        Разберём смету ужина на 40 человек. <a class="budget-hero-link" href="#estimate">Посмотрите расчёт на странице</a>
+        или соберите подробную смету в приложении.
       </Fragment>
       <CalculatorCtaPair slot="actions" placement="hero" theme="dark" />
     </WeddingArticleHero>
@@ -184,22 +184,62 @@ const articleSchema = {
         titleId="short-answer-title"
       >
         <p>
-          Столько, сколько требует выбранный формат и сколько вы готовы спокойно
-          на него потратить. Даже при одинаковом количестве гостей сметы могут
-          сильно отличаться: один зал уже создаёт нужную атмосферу, другому
-          понадобится декор; одной паре важна большая команда, другой — камерный
-          ужин и хорошая музыка. Поэтому расчёт начинается не с общей цифры, а
-          со списка расходов.
+          В учебном примере свадьба на 40 человек вместе с парой стоит
+          <strong>831 600 ₽ с резервом</strong>. Из них 240 000 ₽ уйдёт на меню,
+          24 000 ₽ на обслуживание, 492 000 ₽ на остальные расходы.
+          Ещё 75 600 ₽ мы оставим на непредвиденные траты.
+        </p>
+        <p>
+          Цифры условные. У вашего ресторана могут быть другие цены и минимальная
+          сумма заказа. <a class="budget-inline-link" href="#estimate-example">Сверьте восемь строк сметы</a>
+          <span class="budget-recalculate" hidden>и <a class="budget-inline-link" href="#quick-budget">подставьте свои цифры</a></span>.
         </p>
       </WeddingArticleIntro>
 
+      <section class="budget-estimate" id="estimate" aria-labelledby="estimate-example">
+        <h2 id="estimate-example">Пример сметы на свадьбу на 40 человек</h2>
+        <p>Считаем ресторанный ужин в Москве с ведущим и DJ, без выездной церемонии и проживания.
+          Это учебный пример. Для расчёта вашей свадьбы нужны предложения конкретной площадки и команды.</p>
+        <table class="budget-estimate__table" aria-labelledby="estimate-example">
+          <thead>
+            <tr><th scope="col">Расход и расчёт</th><th scope="col">Сумма</th></tr>
+          </thead>
+          <tbody>
+            {estimateExample.map(([expense, calculation, amount]) => (
+              <tr>
+                <th scope="row">{expense}<span>{calculation}</span></th>
+                <td>{amount}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Расходы по смете</th><td>756 000 ₽</td></tr>
+            <tr><th scope="row">Резерв<span>10% от расходов в этом примере</span></th><td>75 600 ₽</td></tr>
+            <tr><th scope="row">Итого с резервом</th><td>831 600 ₽</td></tr>
+          </tfoot>
+        </table>
+        <h3>Сколько стоят ещё пять мест</h3>
+        <p>
+          За пятерых добавится 30 000 ₽ по меню и 3 000 ₽ за обслуживание.
+          Резерв вырастет на 3 300 ₽. При тех же ценах на остальные услуги
+          итог на 45 человек составит <strong>867 900 ₽</strong>.
+        </p>
+        <p>
+          А если ресторан просит заказать еды минимум на 270 000 ₽, то при тех же
+          условиях и на 40, и на 45 человек получится <strong>867 900 ₽ с резервом</strong>.
+          Уточните, можно ли добрать разницу блюдами и входит ли в минимум бар.
+          Так вы поймёте, даст ли экономию сокращение списка гостей.
+        </p>
+      </section>
+
+      <WeddingBudgetEstimate />
+
       <nav class="budget-contents" aria-label="Содержание статьи">
-        <span>В этой статье</span>
+        <span>Что ещё проверить</span>
         <ol>
           {chapters.map((chapter) => <li><a href={`#${chapter.id}`}>{chapter.title}</a></li>)}
           <li><a href="#unexpected">Как избежать неожиданных доплат</a></li>
-          <li><a href="#estimate">Как работать со сметой</a></li>
-          <li><a href="#calculator">Как работает калькулятор</a></li>
+          <li><a href="#calculator">Как сохранить подробную смету</a></li>
         </ol>
       </nav>
 
@@ -247,72 +287,14 @@ const articleSchema = {
         </div>
       </section>
 
-      <section class="budget-chapter" id="estimate">
-        <div class="budget-chapter__meta">
-          <span class="budget-chapter__number">07</span>
-          <h2>Как работать со сметой</h2>
-        </div>
-        <div class="budget-chapter__content">
-          <p>
-            Смета полезна, когда она отражает именно вашу свадьбу. Начните с
-            подходящих категорий, уберите лишние, затем заменяйте примерные суммы
-            реальными предложениями и договорённостями. Если нужного расхода нет в
-            списке, добавьте собственный расход.
-          </p>
-          <section class="budget-estimate" aria-labelledby="estimate-example">
-            <h3 id="estimate-example">Пример сметы на свадьбу на 40 человек</h3>
-            <p>
-              Представим свадебный ужин в ресторане на 40 человек, включая пару. Ниже —
-              учебный пример с условными суммами. Для своей сметы подставьте предложения
-              площадки и команды.
-            </p>
-            <table class="budget-estimate__table" aria-labelledby="estimate-example">
-              <thead>
-                <tr><th scope="col">Расход и расчёт</th><th scope="col">Сумма</th></tr>
-              </thead>
-              <tbody>
-                {estimateExample.map(([expense, calculation, amount]) => (
-                  <tr>
-                    <th scope="row">{expense}<span>{calculation}</span></th>
-                    <td>{amount}</td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr><th scope="row">Расходы по смете</th><td>756 000 ₽</td></tr>
-                <tr><th scope="row">Резерв<span>10% от расходов в этом примере</span></th><td>75 600 ₽</td></tr>
-                <tr><th scope="row">Итого с резервом</th><td>831 600 ₽</td></tr>
-              </tfoot>
-            </table>
-            <p>
-              Если гостей станет 45, меню подорожает на 30 000 ₽, а обслуживание — на
-              3 000 ₽. При прежних условиях по остальным строкам получится
-              <strong>867 900 ₽ с резервом</strong>. Перед пересчётом уточните у ресторана,
-              что входит в меню, с какой суммы считают сбор за обслуживание и меняется
-              ли аренда при новом числе гостей.
-            </p>
-          </section>
-          <p>
-            Возвращайтесь к расчёту после выбора площадки и каждого ключевого
-            специалиста. Так изменения не теряются в переписках, а решение о
-            новом элементе можно сразу сравнить с общим лимитом и вашими
-            приоритетами.
-          </p>
-          <div class="budget-rule">
-            <strong>Простой принцип</strong>
-            <span>Сначала составьте список расходов. Затем внесите реальные предложения. В конце проверьте резерв и назначьте ответственного за день свадьбы.</span>
-          </div>
-        </div>
-      </section>
-
       <section class="budget-calculator" id="calculator" data-testid="wedding-budget-calculator-guide">
         <div class="budget-calculator__head">
           <p class="budget-eyebrow">Бесплатный инструмент</p>
           <h2>Как работает калькулятор</h2>
           <p>
-            В калькуляторе можно менять категории и суммы, а также добавлять свои
-            расходы. Расчёт сохраняется автоматически, поэтому к нему легко
-            вернуться. Готовую смету можно скопировать и вручную отправить
+            В приложении вы сами заполняете категории. Цифры из примера на сайте
+            туда не переносятся. Можно добавлять свои расходы и менять суммы.
+            В приложении расчёт сохраняется автоматически. Готовую смету можно скопировать и вручную отправить
             близким или организатору.
           </p>
         </div>
@@ -406,7 +388,7 @@ const articleSchema = {
   .budget-contents { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 32px; margin-top: 56px; padding: 32px 0; border-top: 1px solid var(--soft); border-bottom: 1px solid var(--soft); }
   .budget-contents > span { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
   .budget-contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 30px; margin: 0; padding-left: 20px; }
-  .budget-contents a { color: var(--muted); font-size: 15px; line-height: 1.4; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .budget-contents a { color: var(--muted); font-size: 15px; line-height: 1.5; text-decoration-thickness: 1px; }
 
   .budget-chapter { display: grid; grid-template-columns: minmax(240px, 280px) minmax(0, 1fr); gap: 28px; margin-top: 52px; padding-top: 42px; border-top: 1px solid var(--soft); scroll-margin-top: 20px; }
   .budget-chapter__meta { position: sticky; top: 24px; align-self: start; }
@@ -419,7 +401,12 @@ const articleSchema = {
   .budget-chapter li { position: relative; padding-left: 22px; }
   .budget-chapter li::before { position: absolute; top: 13px; left: 0; width: 9px; height: 1px; background: var(--accent); content: ""; }
 
-  .budget-estimate { margin: 30px 0; }
+  .budget-hero-link, .budget-inline-link, .budget-contents a, .budget-plan-link a { text-decoration: underline; text-underline-offset: 4px; }
+  .budget-hero-link { color: #fffaf4; }
+  .budget-estimate { margin: 36px 0; max-width: 760px; scroll-margin-top: 20px; }
+  .budget-estimate h2 { font-size: clamp(30px, 3vw, 38px); line-height: 1; scroll-margin-top: 20px; }
+  .budget-estimate p { margin: 16px 0; color: var(--muted); font-size: clamp(17px, 2vw, 19px); line-height: 1.56; }
+
   .budget-estimate h3 {
     margin: 0 0 12px;
     font: 600 clamp(26px, 3vw, 34px)/1.07 "Cormorant Garamond", "Instrument Serif", serif;
@@ -447,10 +434,6 @@ const articleSchema = {
   .budget-estimate__table th span { display: block; color: var(--muted); font-weight: 400; }
   .budget-estimate__table tfoot tr:last-child { font-weight: 700; }
 
-
-  .budget-rule { display: grid; gap: 8px; margin-top: 30px; padding: 20px 22px; border-left: 2px solid var(--accent); background: rgba(255,255,255,.52); }
-  .budget-rule strong { color: var(--accent); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
-  .budget-rule span { color: var(--ink); font-family: "Instrument Serif", Georgia, serif; font-size: 21px; font-style: italic; line-height: 1.35; }
 
   .budget-calculator { margin-top: 72px; padding: 58px 48px 48px; border-radius: 34px; background: var(--dark); color: #fffaf4; scroll-margin-top: 20px; }
   .budget-calculator__head { max-width: 780px; }

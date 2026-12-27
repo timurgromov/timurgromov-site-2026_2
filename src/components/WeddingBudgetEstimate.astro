@@ -1,0 +1,94 @@
+---
+const fields = [
+  { key: "people", label: "Человек вместе с парой", value: 40, min: 2, max: 10_000 },
+  { key: "price", label: "Меню на человека, ₽", value: 6_000, min: 0, max: 1_000_000 },
+  { key: "minimum", label: "Минимум по меню, ₽", value: 0, min: 0, max: 100_000_000 },
+  { key: "service", label: "Обслуживание, %", value: 10, min: 0, max: 100 },
+  { key: "other", label: "Остальные расходы, ₽", value: 492_000, min: 0, max: 100_000_000 },
+  { key: "reserve", label: "Резерв, %", value: 10, min: 0, max: 100 },
+];
+---
+
+<section id="quick-budget" aria-labelledby="estimate-title" hidden>
+  <h2 id="estimate-title">Пересчитайте смету под свои условия</h2>
+  <p>
+    Если у ресторана нет минимального заказа, оставьте ноль. В поле «Остальные расходы»
+    внесите общую сумму за аренду, напитки, команду, декор, образы, торт и транспорт.
+  </p>
+  <div class="estimate-fields ym-disable-keys">
+    {fields.map(({ key, label, value, min, max }) => (
+      <label>
+        {label}
+        <input id={`estimate-${key}`} type="number" inputmode="numeric" min={min} max={max}
+          step="1" value={value} required autocomplete="off" />
+      </label>
+    ))}
+  </div>
+  <div class="estimate-summary">
+    <output aria-live="polite" aria-atomic="true"></output>
+    <button type="button">Вернуть пример</button>
+  </div>
+  <p class="estimate-note">
+    Меню считаем по числу человек или по минимальному заказу, если он выше.
+    Обслуживание начисляем на эту сумму, резерв — на все расходы.
+    Сверьте правила с рестораном. Итог округляем до рубля.
+    Расчёт на этой странице не сохраняется.
+  </p>
+</section>
+
+<script>
+  const panel = document.querySelector<HTMLElement>("#quick-budget")!;
+  const inputs = Array.from(panel.querySelectorAll("input"));
+  const result = panel.querySelector("output")!;
+  const rubles = new Intl.NumberFormat("ru-RU", {
+    style: "currency", currency: "RUB", maximumFractionDigits: 0, minimumFractionDigits: 0,
+  });
+  const value = (key: string) => panel.querySelector<HTMLInputElement>(`#estimate-${key}`)!.valueAsNumber;
+
+  function recalculate() {
+    const invalid = inputs.find(input => !input.validity.valid);
+    if (invalid) {
+      result.value = `${invalid.labels?.[0].textContent?.trim()} — введите целое число от ${invalid.min} до ${invalid.max}.`;
+      return;
+    }
+    const menu = Math.max(value("people") * value("price"), value("minimum"));
+    const service = menu * value("service") / 100;
+    const subtotal = menu + service + value("other");
+    const reserve = subtotal * value("reserve") / 100;
+    result.value = `Всего с резервом — ${rubles.format(subtotal + reserve)}\nМеню — ${rubles.format(menu)}, обслуживание — ${rubles.format(service)}, резерв — ${rubles.format(reserve)}.`;
+  }
+
+  panel.addEventListener("input", recalculate);
+  panel.querySelector("button")!.addEventListener("click", () => {
+    inputs.forEach(input => { input.value = input.defaultValue; });
+    recalculate();
+  });
+  recalculate();
+  panel.hidden = false;
+  document.querySelector(".budget-recalculate")?.removeAttribute("hidden");
+</script>
+
+<style>
+  #quick-budget {
+    margin-top: 40px;
+    padding: clamp(18px, 4vw, 40px);
+    border-left: 2px solid var(--accent);
+    background: rgba(255,255,255,.52);
+    scroll-margin-top: 16px;
+  }
+  h2 { margin: 0; font: 600 clamp(30px, 3vw, 38px)/1 "Cormorant Garamond", Georgia, serif; }
+  p { max-width: 720px; margin: 16px 0 24px; color: var(--muted); font-size: 17px; line-height: 1.55; }
+  .estimate-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 24px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input {
+    color-scheme: light; width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px;
+    border: 1px solid #88776b; border-radius: 6px; background: #fff;
+    color: var(--ink); font: inherit; font-size: 17px;
+  }
+  input:invalid { border-color: #b62d0a; background: #fff0e8; }
+  .estimate-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 24px; }
+  output { white-space: pre-line; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+  output::first-line { font-size: 19px; font-weight: 700; }
+  button { padding: 0; min-height: 44px; border: 0; background: transparent; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .estimate-note { margin: 12px 0 0; font-size: 14px; }
+</style>

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "change_id": "2026-12-27-wedding-budget",
+  "change_kind": "article",
+  "status": "passed",
+  "requested_visible_change": "Показать пример сметы и дать возможность сразу изменить условия расчёта.",
+  "expected_visible_delta": "В начале статьи есть сумма, таблица и доступный пересчёт с учётом минимального заказа.",
+  "attempt_number": 2,
+  "checked_after_last_edit": true,
+  "candidate_diff_sha256": "9771899b07cea14eacd1cc674a01988e000080cf0a6d4f1a9d98be60e14a9c50",
+  "served_candidate": {
+    "url": "http://127.0.0.1:4846/articles/byudzhet-svadby-v-moskve/",
+    "source_ref": "staged candidate on 71050c9",
+    "fresh_reload": true
+  },
+  "target": {
+    "surface": "/articles/byudzhet-svadby-v-moskve/",
+    "state": "public, initial example",
+    "selector_or_slide_id": "#estimate-example, #quick-budget",
+    "action": "Перейти из краткого ответа к пересчёту, изменить число человек с 40 до 45, очистить поле, проверить минимум, вернуть пример и открыть таблицу."
+  },
+  "must_remain_unchanged": [
+    "canonical",
+    "external links",
+    "pricing path",
+    "visible primary actions"
+  ],
+  "required_viewports": [
+    "390x844",
+    "360x740",
+    "430x932",
+    "639x900",
+    "640x900",
+    "641x900",
+    "1024x768",
+    "1280x800",
+    "1440x900"
+  ],
+  "observations": [
+    {
+      "viewport": "390x844",
+      "viewport_source": "Chrome, Playwright window.innerWidth x innerHeight",
+      "before_signature": "Бюджет свадьбы: из чего складывается смета и как её рассчитать / #estimate-example y=7959",
+      "after_signature": "Как рассчитать бюджет свадьбы в Москве / #estimate-example y=1059",
+      "observed_visible_result": "Всего с резервом — 867 900 ₽ Меню — 270 000 ₽, обслуживание — 27 000 ₽, резерв — 78 900 ₽. Сброс возвращает 831 600 ₽.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "360x740",
+      "viewport_source": "Chrome, Playwright window.innerWidth x innerHeight",
+      "before_signature": "Бюджет свадьбы: из чего складывается смета и как её рассчитать / #estimate-example y=8379",
+      "after_signature": "Как рассчитать бюджет свадьбы в Москве / #estimate-example y=1075",
+      "observed_visible_result": "Всего с резервом — 867 900 ₽ Меню — 270 000 ₽, обслуживание — 27 000 ₽, резерв — 78 900 ₽. Сброс возвращает 831 600 ₽.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "430x932",
+      "viewport_source": "Chrome, Playwright window.innerWidth x innerHeight",
+      "before_signature": "Бюджет свадьбы: из чего складывается смета и как её рассчитать / #estimate-example y=7562",
+      "after_signature": "Как рассчитать бюджет свадьбы в Москве / #estimate-example y=1052",
+      "observed_visible_result": "Всего с резервом — 867 900 ₽ Меню — 270 000 ₽, обслуживание — 27 000 ₽, резерв — 78 900 ₽. Сброс возвращает 831 600 ₽.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "639x900",
+      "viewport_source": "Chrome, Playwright window.innerWidth x innerHeight",
+      "before_signature": "Бюджет свадьбы: из чего складывается смета и как её рассчитать / #estimate-example y=6021",
+      "after_signature": "Как рассчитать бюджет свадьбы в Москве / #estimate-example y=910",
+      "observed_visible_result": "Всего с резервом — 867 900 ₽ Меню — 270 000 ₽, обслуживание — 27 000 ₽, резерв — 78 900 ₽. Сброс возвращает 831 600 ₽.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "640x900",
+      "viewport_source": "Chrome, Playwright window.innerWidth x innerHeight",
+      "before_signature": "Бюджет свадьбы: из чего складывается смета и как её рассчитать / #estimate-example y=5995",
+      "after_signature": "Как рассчитать бюджет свадьбы в Москве / #estimate-example y=910",
+      "observed_visible_result": "Всего с резервом — 867 900 ₽ Меню — 270 000 ₽, обслуживание — 27 000 ₽, резерв — 78 900 ₽. Сброс возвращает 831 600 ₽.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "641x900",
+      "viewport_source": "Chrome, Playwright window.innerWidth x innerHeight",
+      "before_signature": "Бюджет свадьбы: из чего складывается смета и как её рассчитать / #estimate-example y=10360",
+      "after_signature": "Как рассчитать бюджет свадьбы в Москве / #estimate-example y=1337",
+      "observed_visible_result": "Всего с резервом — 867 900 ₽ Меню — 270 000 ₽, обслуживание — 27 000 ₽, резерв — 78 900 ₽. Сброс возвращает 831 600 ₽.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1024x768",
+      "viewport_source": "Chrome, Playwright window.innerWidth x innerHeight",
+      "before_signature": "Бюджет свадьбы: из чего складывается смета и как её рассчитать / #estimate-example y=5807",
+      "after_signature": "Как рассчитать бюджет свадьбы в Москве / #estimate-example y=1202",
+      "observed_visible_result": "Всего с резервом — 867 900 ₽ Меню — 270 000 ₽, обслуживание — 27 000 ₽, резерв — 78 900 ₽. Сброс возвращает 831 600 ₽.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1280x800",
+      "viewport_source": "Chrome, Playwright window.innerWidth x innerHeight",
+      "before_signature": "Бюджет свадьбы: из чего складывается смета и как её рассчитать / #estimate-example y=5845",
+      "after_signature": "Как рассчитать бюджет свадьбы в Москве / #estimate-example y=1243",
+      "observed_visible_result": "Всего с резервом — 867 900 ₽ Меню — 270 000 ₽, обслуживание — 27 000 ₽, резерв — 78 900 ₽. Сброс возвращает 831 600 ₽.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "viewport_source": "Chrome, Playwright window.innerWidth x innerHeight",
+      "before_signature": "Бюджет свадьбы: из чего складывается смета и как её рассчитать / #estimate-example y=5948",
+      "after_signature": "Как рассчитать бюджет свадьбы в Москве / #estimate-example y=1345",
+      "observed_visible_result": "Всего с резервом — 867 900 ₽ Меню — 270 000 ₽, обслуживание — 27 000 ₽, резерв — 78 900 ₽. Сброс возвращает 831 600 ₽.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    }
+  ]
+}

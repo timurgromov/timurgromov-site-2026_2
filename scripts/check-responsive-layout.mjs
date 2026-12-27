@@ -792,6 +792,28 @@ const browser = await chromium.launch({
 const results = [];
 const weddingArticleResults = [];
 
+async function checkWeddingEstimate(page) {
+  const panel = page.locator("#quick-budget");
+  const total = async () => (await panel.locator("output").innerText()).replace(/\s+/g, " ");
+  const expectTotal = async (value) => {
+    const actual = await total();
+    if (!actual.startsWith(`Всего с резервом — ${value} ₽`)) {
+      fail("Unexpected wedding estimate", { value, actual });
+    }
+  };
+  await expectTotal("831 600");
+  const people = panel.locator("#estimate-people");
+  await people.fill("45");
+  await expectTotal("867 900");
+  await people.fill("");
+  if ((await total()).includes("867 900")) fail("Empty guest count left a stale estimate");
+  await people.fill("40");
+  await panel.locator("#estimate-minimum").fill("270000");
+  await expectTotal("867 900");
+  await panel.getByRole("button", { name: "Вернуть пример" }).click();
+  await expectTotal("831 600");
+}
+
 async function assertLocalFonts(page, route, viewport) {
   const isEditorialRoute = route === "/scenario/" || route === "/articles/" || route.startsWith("/articles/");
   const specs = [
@@ -902,6 +924,9 @@ try {
         assertJubileeContactHeader(result);
         assertFirstScreenPrimaryActions(result);
         assertWeddingArticleUi(result);
+        if (route === "/articles/byudzhet-svadby-v-moskve/" && viewport.name === "390x844") {
+          await checkWeddingEstimate(page);
+        }
         if (result.weddingArticleUi) weddingArticleResults.push(result);
         results.push({
           route,
