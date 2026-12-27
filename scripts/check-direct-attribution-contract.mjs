@@ -99,6 +99,46 @@ if (process.argv.includes('--built')) {
   assert.deepEqual(requests[1].body, { start_payload: payload, client_id: '123456789012345678' });
   assert.equal(requests[1].keepalive, true);
   console.log('Built homepage: a late Metrika ClientID updates the original MAX token');
+
+  function acquisitionFor(storage, href, referrer = '') {
+    const window = {
+      location: new URL(href),
+      localStorage: {
+        getItem: (key) => storage.get(key) ?? null,
+        setItem: (key, value) => storage.set(key, value),
+      },
+      sessionStorage: { getItem: () => null },
+      addEventListener() {},
+    };
+    const document = { readyState: 'loading', referrer, addEventListener() {} };
+    runInNewContext(tracking, { window, document, URL, URLSearchParams });
+    return window.tgGetTrackingBundle();
+  }
+
+  const saved = new Map();
+  const home = 'https://timurgromov.ru/';
+  const article = home + 'articles/plan-podgotovki-k-svadbe/';
+  assert.equal(acquisitionFor(saved, home).attribution_context.channel, 'direct');
+  assert.equal(acquisitionFor(saved, article, 'https://www.timurgromov.ru/').attribution_context.channel, 'direct');
+  const searchEntry = acquisitionFor(saved, article, 'https://yandex.ru/');
+  assert.equal(searchEntry.attribution_context.channel, 'organic');
+  assert.equal(searchEntry.attribution_context.engine, 'yandex');
+  assert.equal(searchEntry.attribution_context.landing_path, '/articles/plan-podgotovki-k-svadbe/');
+  assert.equal(acquisitionFor(saved, home).attribution_context.engine, 'yandex');
+  assert.equal(acquisitionFor(saved, home, 'https://www.google.com/').attribution_context.engine, 'yandex');
+
+  const internal = new Map();
+  acquisitionFor(internal, article, home);
+  assert.equal(acquisitionFor(internal, home, 'https://yandex.ru/').attribution_context.engine, 'yandex');
+
+  const jubilee = new Map();
+  const jubileePage = home + 'yubiley/';
+  acquisitionFor(jubilee, jubileePage);
+  assert.equal(acquisitionFor(jubilee, jubileePage, 'https://yandex.ru/').attribution_context.channel, 'direct');
+
+  const paid = acquisitionFor(new Map(), home + '?yclid=test', 'https://yandex.ru/');
+  assert.equal(paid.attribution_context.channel, 'paid');
+  console.log('Built homepage: a search visit replaces an unidentified wedding source');
 }
 
 console.log('Direct attribution contract: OK');

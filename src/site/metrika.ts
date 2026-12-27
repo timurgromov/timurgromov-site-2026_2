@@ -305,7 +305,25 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
 
     function getFirstTouch(){
       if (firstTouch) return firstTouch;
-      firstTouch = readStoredFirstTouch() || buildCurrentFirstTouch();
+      var stored = readStoredFirstTouch();
+      var siteHost = safeHost(window.location.href);
+      var storedContext = stored && stored.context;
+      var missingSource = storedContext && (
+        storedContext.channel === 'direct' ||
+        (storedContext.channel === 'referral' && storedContext.referrer_host === siteHost)
+      );
+      // A referrer-free visit must not hide a later identifiable wedding acquisition.
+      var weddingPage = !/^\\/yubiley(?:\\/|$)/.test(window.location.pathname);
+      firstTouch = stored;
+      if (!stored || (weddingPage && missingSource)) {
+        var current = buildCurrentFirstTouch();
+        if (!stored) {
+          firstTouch = current;
+        } else if (current.context.channel !== 'direct' && current.context.referrer_host !== siteHost) {
+          current.metrika_client_id = stored.metrika_client_id;
+          firstTouch = current;
+        }
+      }
       writeFirstTouch(firstTouch);
       return firstTouch;
     }
