@@ -508,7 +508,9 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script><scrip
       var data = messengerLinkData(anchor);
       if (!data) return;
       anchor.dataset.metrikaAttributionBound = 'true';
-      var fallbackUrl = anchor.href;
+      var fallbackUrl = data.provider === 'telegram' && !/(^|_)jubilee(_|$)/.test(data.source)
+        ? 'https://t.me/gromov_wedding_bot?' + data.parameter + '=' + encodeURIComponent(data.source)
+        : anchor.href;
       var pendingUrl = attributedUrl(anchor, data);
       pendingUrl.then(function(url){
         anchor.href = url;
