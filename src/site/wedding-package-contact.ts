@@ -1,4 +1,4 @@
-import { expertCtaSource, messengerStartUrl, type ExpertCtaPlacement } from './home-data';
+import { expertCtaSource, messengerStartUrl, weddingTelegramBotUrl, type ExpertCtaPlacement } from './home-data';
 import { formatWeddingRubles, weddingPackages, weddingQuote, weddingPackagePrice, weddingDateTiers } from './wedding-prices';
 
 type Provider = 'telegram' | 'max';
@@ -156,8 +156,18 @@ if (popup) {
       const destinationTab = window.open('about:blank', '_blank');
       handoff.textContent = 'Готовим переход в ' + (channel === 'max' ? 'MAX' : 'Telegram') + '…';
       handoff.hidden = false;
+      const source = link.dataset.messengerSource!;
+      const fallbackUrl = channel === 'telegram'
+        ? weddingTelegramBotUrl + '?start=' + encodeURIComponent(source)
+        : messengerStartUrl('max', source);
       const pending = requests.get(link) ?? prepareLink(link, currentRevision);
-      pending.then((url) => {
+      let navigated = false;
+      const finish = (url: string) => {
+        if (navigated) return;
+        navigated = true;
+        if (revision !== currentRevision && !destinationTab) return;
+        window.clearTimeout(timer);
+
         if (destinationTab) {
           destinationTab.opener = null;
           destinationTab.location.href = url;
@@ -165,12 +175,10 @@ if (popup) {
           window.location.assign(url);
         }
         if (revision === currentRevision) handoff.hidden = true;
-      }).catch(() => {
-        destinationTab?.close();
-        if (revision !== currentRevision) return;
-        handoff.textContent = 'Не удалось подготовить переход. Нажмите кнопку ещё раз или позвоните Тимуру.';
-        handoff.hidden = false;
-      });
+      };
+      // Opening the messenger is more important than a slow or unavailable analytics call.
+      const timer = window.setTimeout(() => finish(fallbackUrl), 3500);
+      pending.then(finish, () => finish(fallbackUrl));
     });
   });
 }

@@ -1,5 +1,5 @@
 import { weddingPricesPages } from "./wedding-prices-cta";
-import { messengerStartEndpoint } from './home-data';
+import { messengerStartEndpoint, weddingTelegramBotUrl } from './home-data';
 
 export const yandexMetrikaId = "100295805";
 export const yandexWebmasterVerification = "c3be09b3da422cb8";
@@ -512,7 +512,9 @@ export const yandexMetrikaHead = `<link rel="stylesheet" href="/legal-consent.cs
       var data = messengerLinkData(anchor);
       if (!data) return;
       anchor.dataset.metrikaAttributionBound = 'true';
-      var fallbackUrl = anchor.href;
+      var fallbackUrl = data.provider === 'telegram' && !/(^|_)jubilee(_|$)/.test(data.source)
+        ? '${weddingTelegramBotUrl}?' + data.parameter + '=' + encodeURIComponent(data.source)
+        : anchor.href;
       var pendingUrl = attributedUrl(anchor, data);
       pendingUrl.then(function(url){
         anchor.href = url;
