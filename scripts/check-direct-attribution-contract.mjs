@@ -139,6 +139,17 @@ if (process.argv.includes('--built')) {
   const paid = acquisitionFor(new Map(), home + '?yclid=test', 'https://yandex.ru/');
   assert.equal(paid.attribution_context.channel, 'paid');
   console.log('Built homepage: a search visit replaces an unidentified wedding source');
+
+  const aiEntry = acquisitionFor(new Map(), home + '?utm_source=chatgpt.com');
+  assert.equal(aiEntry.attribution_context.channel, 'ai');
+  assert.equal(aiEntry.attribution_context.source, 'chatgpt');
+  assert.equal(aiEntry.attribution_context.source_basis, 'utm_source');
+
+  const schemas = [...homepage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((match) => JSON.parse(match[1]));
+  const service = schemas.flatMap((item) => item['@graph'] ?? []).find((item) => item['@type'] === 'Service');
+  assert.equal(service?.provider['@id'], 'https://timurgromov.ru/#timur-gromov');
+  assert.deepEqual(service.areaServed.map(({ name }) => name), ['Москва', 'Московская область']);
 }
 
 console.log('Direct attribution contract: OK');

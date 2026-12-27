@@ -49,6 +49,36 @@ const previewUrl = new URL(basePath, siteOrigin).toString();
 const socialImageUrl = new URL(`${basePath}images/hero-poster-desktop.jpg`, siteOrigin).toString();
 const searchTitle = "Свадебный ведущий и DJ в Москве и Подмосковье — Тимур Громов";
 const searchDescription = "Тимур Громов — свадебный ведущий в Москве и Подмосковье. Работаю с DJ. Смотрите цены на вашу дату, видео свадеб и отзывы.";
+const weddingProviderId = `${siteOrigin}/#timur-gromov`;
+const weddingServiceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": weddingProviderId,
+      name: "Тимур Громов",
+      jobTitle: "Свадебный ведущий",
+      url: siteOrigin + "/",
+      sameAs: [
+        "https://vk.com/timurgromovvv",
+        "https://msk.gorko.ru/%D1%82%D0%B0%D0%BC%D0%B0%D0%B4%D0%B0/404981/rating/",
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${siteOrigin}/#wedding-host`,
+      name: "Свадебный ведущий и DJ в Москве и Подмосковье",
+      serviceType: "Ведение свадьбы с DJ",
+      description: searchDescription,
+      provider: { "@id": weddingProviderId },
+      url: siteOrigin + "/",
+      areaServed: [
+        { "@type": "City", name: "Москва" },
+        { "@type": "AdministrativeArea", name: "Московская область" },
+      ],
+    },
+  ],
+};
 const privacyPolicyUrl = `${basePath}privacy/`;
 const privacyConsentUrl = `${basePath}consent/`;
 const offerPageUrl = `${basePath}offer/`;
@@ -6315,6 +6345,7 @@ if (afterWeddingMusic === undefined) {
     <title>{searchTitle}</title>
     <meta name="description" content={searchDescription} />
     <meta property="og:description" content={searchDescription} />
+    <script type="application/ld+json" set:html={JSON.stringify(weddingServiceSchema)} />
     <noscript>
       <style is:inline>
         img[data-home-img] { display: none !important; }
