@@ -1,6 +1,6 @@
 # Video Link Registry
 
-Last checked: 2026-08-20.
+Hero delivery updated 2026-12-29. Other media migration recorded 2026-08-20.
 
 This file is the canonical list of video sources for the production site. Keep it in sync when changing video URLs in `src/pages/index.astro` or `/materials/` video records in `files/page62008353body.html`.
 
@@ -15,7 +15,7 @@ GitHub Pages fallback: `https://timurgromov.github.io/timurgromov-site-2026_2/`
 
 ## Current Active Sources
 
-During the Aeza incident, available active videos are served from the isolated backup container on `open-blue`:
+The Hero uses two H.264 MP4 files without audio tracks, served with the site. Other listed videos are served from the isolated backup container on `open-blue`:
 
 `https://media.213-176-94-245.sslip.io`
 
@@ -23,8 +23,8 @@ The current files are already heavily compressed RF files. Do not re-encode agai
 
 | Place | Active provider | Active URL |
 | --- | --- | --- |
-| Hero desktop | Backup VPS media | `https://media.213-176-94-245.sslip.io/hero_desc_RF28.mp4` |
-| Hero mobile | Backup VPS media | `https://media.213-176-94-245.sslip.io/hero_mob_RF28.mp4` |
+| Hero desktop | Site static asset | `https://timurgromov.ru/video/home-hero-desktop.mp4` |
+| Hero mobile | Site static asset | `https://timurgromov.ru/video/home-hero-mobile.mp4` |
 | Case preview: Komo | Backup VPS media | `https://media.213-176-94-245.sslip.io/demo_komoRF28.mp4` |
 | Case preview: Morozovka | Backup VPS media | `https://media.213-176-94-245.sslip.io/demo_morozRF28_576.mp4` |
 | Case preview: Toscana | Backup VPS media | `https://media.213-176-94-245.sslip.io/demo_toscanaRF28.mp4` |
@@ -253,7 +253,7 @@ Then build and deploy again. Keep the old VPS alive until the new VPS is tested 
 
 | Version | Desktop URL | Mobile URL | Notes |
 | --- | --- | --- | --- |
-| Current VPS media | `https://media.89-22-227-133.sslip.io/hero_desc_RF28.mp4` | `https://media.89-22-227-133.sslip.io/hero_mob_RF28.mp4` | Active native hero source served by Caddy with byte ranges and faststart MP4 files. |
+| Previous primary VPS media | `https://media.89-22-227-133.sslip.io/hero_desc_RF28.mp4` | `https://media.89-22-227-133.sslip.io/hero_mob_RF28.mp4` | Previous native hero source served by Caddy with byte ranges and faststart MP4 files. |
 | Previous Cloud.ru object storage | `https://global.s3.cloud.ru/tg26video-public/hero_desc_RF28.mp4` | `https://global.s3.cloud.ru/tg26video-public/hero_mob_RF28.mp4` | Previous native hero source. Safari was inconsistent because this path answered full `200 OK` in situations where Safari expects reliable range behavior. |
 | Boomstream replacement | `https://bs.boomstream.dev/balancer/RCIJ56KS-EuQeQgfF.mp4` | `https://bs.boomstream.dev/balancer/0VGkkqV8-EuQeQgfF.mp4` | Used in commit `81d6fd0`. Variable names still said `Cloud`, but URLs were Boomstream. |
 | Legacy Annex/Tilda Boomstream | `https://cdnv.boomstream.com/balancer/p1VrFFDa-SxJPiQup.mp4` | same desktop file | Legacy hero record `rec861372811`; currently hidden. |

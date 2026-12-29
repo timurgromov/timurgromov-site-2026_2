@@ -6,8 +6,6 @@ import {
   casePreviewVideoItems,
   cleanVideoPopupItems,
   expertCtaSource,
-  heroCloudDesktopVideoUrl,
-  heroCloudMobileVideoUrl,
   hiddenMarketingVideoAdviceElementIds,
   hiddenMarketingVideoAdviceRecordIds,
   maxPlanUrl,
@@ -111,6 +109,8 @@ const bodyClass = bodyAttrs.match(/\bclass=(['"])(.*?)\1/i)?.[2];
 const bodyStyle = bodyAttrs.match(/\bstyle=(['"])(.*?)\1/i)?.[2];
 const casePreviewVideoConfig = JSON.stringify(casePreviewVideoItems);
 const cleanVideoPopupConfig = JSON.stringify(cleanVideoPopupItems);
+const heroDesktopVideoUrl = `${basePath}video/home-hero-desktop.mp4`;
+const heroMobileVideoUrl = `${basePath}video/home-hero-mobile.mp4`;
 const heroPosterDesktopUrl = `${basePath}images/hero-portrait-poster-desktop-v2.webp`;
 const heroPosterMobileUrl = `${basePath}images/hero-portrait-poster-mobile-v2.webp`;
 const homePhotoDerivatives = new Set([
@@ -152,7 +152,7 @@ const heroPosterLayer = `<picture class="hero-poster-layer" aria-hidden="true">
     decoding="async"
   />
 </picture>`;
-const heroNativeVideoMarkup = `<video class="hero-native-video" muted playsinline webkit-playsinline preload="none" data-desktop-src="${heroCloudDesktopVideoUrl}" data-mobile-src="${heroCloudMobileVideoUrl}" aria-hidden="true"></video>`;
+const heroNativeVideoMarkup = `<video class="hero-native-video" muted playsinline webkit-playsinline preload="none" data-desktop-src="${heroDesktopVideoUrl}" data-mobile-src="${heroMobileVideoUrl}" aria-hidden="true"></video>`;
 const heroPreloadOverlay = `<div id="hero-preload-overlay" aria-hidden="true"></div>`;
 const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" crossorigin>
 <link
@@ -224,8 +224,7 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
     top:0;
     left:0;
     width:100%;
-    height:103vh;
-    min-height:927px;
+    height:100%;
     z-index:2;
     pointer-events:none;
     opacity:1;
@@ -233,10 +232,6 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
     background:url("${heroPosterDesktopUrl}") center center / cover no-repeat #1c1b1a;
   }
   @media screen and (max-width:1919px){
-    #rec861352716 > #hero-preload-overlay{
-      height:100vh;
-      min-height:600px;
-    }
     #rec861352716 .tn-elem[data-elem-id="1738733020218"]{
       width:228px !important;
     }
@@ -258,9 +253,6 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
     }
   }
   @media screen and (max-width:1199px){
-    #rec861352716 > #hero-preload-overlay{
-      min-height:780px;
-    }
     #rec861352716 .tn-elem[data-elem-id="1738733079599"]{
       left:calc(50% - 320px + 361px) !important;
       width:196px !important;
@@ -286,17 +278,6 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
       height:100vh !important;
       min-height:560px !important;
       max-height:none !important;
-    }
-    #rec861352716 > #hero-preload-overlay{
-      height:100% !important;
-      min-height:560px !important;
-    }
-    html body #allrecords #rec861352716 .tn-elem__8613527161738731141089{
-      top:0 !important;
-      left:0 !important;
-      width:100% !important;
-      height:100% !important;
-      zoom:1 !important;
     }
     #rec861352716 .tn-elem[data-elem-id="1738732090195"],
     #rec861352716 .tn-elem[data-elem-id="1738732092574"],
@@ -630,12 +611,15 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
     opacity:0 !important;
     pointer-events:none !important;
   }
-  #rec861352716 .tn-elem__8613527161738731141089{
+  /* Keep the media in viewport pixels while Tilda scales the foreground layers. */
+  html body #allrecords #rec861352716 .tn-elem__8613527161738731141089{
     z-index:1 !important;
     top:0 !important;
     left:0 !important;
     width:100% !important;
     min-width:100% !important;
+    height:100% !important;
+    zoom:1 !important;
   }
   #rec861352716 .tn-elem__8613527161738731141089::after{
     content:"";
@@ -743,8 +727,6 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
   }
   @media screen and (max-width:639px){
     #rec861352716 > #hero-preload-overlay{
-      height:100vh;
-      min-height:550px;
       background-image:url("${heroPosterMobileUrl}");
     }
     #rec861352716 .tn-elem__8613527161738731141089 > .hero-poster-layer{
@@ -831,8 +813,8 @@ const fastFirstPaint = `<link rel="preconnect" href="${videoMediaBaseUrl}" cross
 
     function getHeroVideoSrc() {
       return window.matchMedia && window.matchMedia('(max-width: 639px)').matches
-        ? '${heroCloudMobileVideoUrl}'
-        : '${heroCloudDesktopVideoUrl}';
+        ? '${heroMobileVideoUrl}'
+        : '${heroDesktopVideoUrl}';
     }
 
     function getHeroPosterSrc() {

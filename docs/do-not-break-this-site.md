@@ -237,44 +237,21 @@ Current hero video implementation is native, not Annex:
   - video darkening uses `background:rgba(0,0,0,.2)`.
 - The old Tilda dark overlay element `1738734772091` is hidden to avoid double darkening.
 
-Current video source selection:
+The home Hero serves the tracked files in `public/video/` from the same
+origin as the page. Select `home-hero-mobile.mp4` at widths up to 639 px and
+`home-hero-desktop.mp4` at wider viewports. Both files are H.264 MP4 with
+faststart and no audio track. Check the public URLs with a byte-range request
+and confirm that playback actually advances. The [video registry](video-link-registry.md)
+owns other media URLs and the historical VPS migrations.
 
-```js
-function getHeroVideoSrc() {
-  return window.matchMedia && window.matchMedia('(max-width: 639px)').matches
-    ? heroCloudMobileVideoUrl
-    : heroCloudDesktopVideoUrl;
-}
-```
-
-The variable names still contain `Cloud` for historical reasons. Do not assume the name reflects the provider; inspect the actual URL values.
-
-Current VPS media hero sources:
-
-```ts
-const videoMediaBaseUrl = "https://media.89-22-227-133.sslip.io";
-const heroCloudDesktopVideoUrl =
-  `${videoMediaBaseUrl}/hero_desc_RF28.mp4`;
-const heroCloudMobileVideoUrl =
-  `${videoMediaBaseUrl}/hero_mob_RF28.mp4`;
-```
-
-VPS media source checks from 2026-05-08:
-
-- Caddy serves the media host in a separate Docker container on VPS `89.22.227.133`.
-- Media files live under `/srv/tg26-video/public`.
-- Active container name: `tg26-video-caddy`.
-- Do not commit the VPS password/private access details.
-- Files answer `206 Partial Content` for range requests.
-- Headers include `Accept-Ranges: bytes`, `Content-Type: video/mp4`, cache headers, and permissive CORS for media loads.
-- MP4 files were copied with `ffmpeg -c copy -movflags +faststart`.
-- This setup is native hero video without Annex and without Tilda mp4 popup mechanics.
-- Emergency migration steps for moving the media host to another VPS live in `docs/video-link-registry.md` under "Emergency VPS Migration Runbook". Use VPS + Caddy as the stable pattern; do not switch back to Cloud.ru S3/Object Storage without explicit approval and Safari testing.
+The background shape fills the Hero artboard with `zoom:1`.
+Changing the size of the artboard alone can leave the poster or video hanging
+over the next section. Use the responsive gate to check the actual media edge.
 
 Current revealed-state logic:
 
 - The static native video keeps `data-desktop-src` and `data-mobile-src`. After the selected poster decodes, two animation frames give the overlay a chance to paint before JS assigns the corresponding video source.
-- `fastFirstPaint` preloads the WebP poster for the active breakpoint and preconnects to the existing media host.
+- `fastFirstPaint` preloads the WebP poster for the active breakpoint and preconnects to the media host used for the case previews and popups.
 - The native hero video is not marked `autoplay` in static HTML. JS adds autoplay and starts muted playback from `currentTime = 0` when it is ready to reveal, so the video does not advance invisibly behind the poster.
 - `heroRevealDelayMs = 60`
 - `heroMinimumPosterMs = 1600`
@@ -585,7 +562,7 @@ These VPS demo files are the small preview clips. Do not reuse the 25-50 MB popu
 
 If Safari still refuses hero autoplay after this native setup, do not start random patches. Check in this order:
 
-1. Confirm the deployed page still uses the exact VPS media URLs above.
+1. Confirm the page selects the same-origin Hero MP4 for its viewport and that it serves byte ranges.
 2. Confirm the deployed HTML still has exactly one visible pre-video poster: `#hero-preload-overlay`.
 3. Confirm the native `<video>` has `muted playsinline webkit-playsinline preload="none"`. After the poster paints, check the device-specific `src` and `poster`, and confirm that JS adds `autoplay` when playback starts.
 4. Confirm `hero-video-started` is added only after `playing`, `requestVideoFrameCallback`, `canplay` plus short delay, or `timeupdate`.

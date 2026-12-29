@@ -222,6 +222,16 @@ function assertHomeHero(result) {
   if (result.route !== "/") return;
   if (!result.hero) fail("Homepage hero is missing", result);
 
+  const { heroBackground, heroPoster, principlesHeading } = result;
+  if (!heroBackground || !heroPoster || !principlesHeading ||
+    Math.abs(heroBackground.bottom - result.hero.bottom) > 2 ||
+    Math.abs(heroPoster.bottom - result.hero.bottom) > 2 ||
+    principlesHeading.top < result.hero.bottom) {
+    fail("Homepage hero media crosses the next section boundary", {
+      viewport: result.viewport, hero: result.hero, heroBackground, heroPoster, principlesHeading,
+    });
+  }
+
   const ctaText = result.homeAnchors.ctaText;
   if (!ctaText) fail("Homepage CTA label is missing", result);
   if (Math.abs(ctaText.effectiveFontPx - 14) > 0.5) {
@@ -744,6 +754,9 @@ async function measure(page, route, viewport, watchedTextSelectors) {
           ? Number.parseFloat(getComputedStyle(articleHubCardBody).fontSize)
           : null,
       } : null,
+      heroBackground: heroElement ? box("#rec861352716 .hero-native-video") : null,
+      heroPoster: heroElement ? box("#hero-preload-overlay") : null,
+      principlesHeading: heroElement ? box('#rec861444942 [data-elem-id="1738744280469"] .tn-atom') : null,
       heroZoom: heroElement
         ? getComputedStyle(document.querySelector("#rec861352716")).getPropertyValue("--zoom").trim()
         : null,
@@ -865,6 +878,7 @@ try {
       viewport: { width: viewport.width, height: viewport.height },
       isMobile: false,
     });
+    const verifyHeroPlayback = ["390x844", "1440x900"].includes(viewport.name);
     const runtimeErrors = [];
     page.on("pageerror", (error) => runtimeErrors.push({
       message: error.message,
@@ -872,9 +886,11 @@ try {
     }));
     await page.route("**/*", async (requestRoute) => {
       const request = requestRoute.request();
-      const isLocalAsset = new URL(request.url()).origin === targetOriginUrl;
+      const url = new URL(request.url());
+      const isLocalAsset = url.origin === targetOriginUrl;
+      const isHeroVideo = verifyHeroPlayback && /\/video\/home-hero-(mobile|desktop)\.mp4$/.test(url.pathname);
 
-      if (request.resourceType() === "media" || !isLocalAsset) await requestRoute.abort();
+      if (!isLocalAsset || (request.resourceType() === "media" && !isHeroVideo)) await requestRoute.abort();
       else await requestRoute.continue();
     });
 
@@ -919,6 +935,16 @@ try {
         assertGenericLayout(result);
         assertExpertConversionPortrait(result);
         assertHomeHero(result);
+        if (route === "/" && verifyHeroPlayback) {
+          const variant = viewport.width < 640 ? "mobile" : "desktop";
+          await page.waitForFunction((filename) => {
+            const video = document.querySelector(".hero-native-video");
+            if (!video?.currentSrc || !video.closest(".hero-video-started")) return false;
+            const source = new URL(video.currentSrc);
+            return source.origin === location.origin && source.pathname.endsWith(filename) &&
+              !video.paused && video.muted && video.currentTime > 0.3;
+          }, `/video/home-hero-${variant}.mp4`, { timeout: 10000 });
+        }
         assertJubileeHeroSlider(result);
         assertJubileeMusicPoster(result);
         assertJubileeContactHeader(result);
