@@ -37,6 +37,10 @@ media.89-22-227-133.sslip.io:8443 {
     issuer acme {
       disable_tlsalpn_challenge
     }
+    issuer acme {
+      dir https://acme.zerossl.com/v2/DV90
+      disable_tlsalpn_challenge
+    }
   }
 
   root * /srv/media
