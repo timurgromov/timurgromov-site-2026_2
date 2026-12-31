@@ -1,4 +1,5 @@
 export const videoMediaBaseUrl = "https://media.89-22-227-133.sslip.io:8443";
+export const musicShowreelUrl = `${videoMediaBaseUrl}/live-music-showreel.mp4`;
 
 const showreelPopupCloudVideoUrl =
   `${videoMediaBaseUrl}/morozovkaRF24.mp4`;

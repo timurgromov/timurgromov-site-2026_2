@@ -12,6 +12,8 @@ if [[ $(hostname -s) != outstanding-blue ]]; then
 fi
 
 videos=(
+  live-music-showreel.mp4 timur-on-stage.mp4 manner-of-communication.mp4
+  improvisation.mp4 guest-interaction.mp4
   KomoRF26.mp4 NemchinovkaRF28.mp4 ToscanaRF26.mp4 morozovkaRF24.mp4
   demo_{komoRF28,morozRF28_576,nemchRF28_576,toscanaRF28}.mp4
   materials_popup_{1,2,3,4,5,6}_20260617.mp4

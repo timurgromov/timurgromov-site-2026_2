@@ -10,7 +10,7 @@ GitHub Pages fallback: `https://timurgromov.github.io/timurgromov-site-2026_2/`
 
 ## Wedding live music
 
-- `/#music-program` uses the published [musicians' showreel](https://media.213-176-94-245.sslip.io/corporate-ground/live-music-showreel.mp4), opened inline only after a click. The file is 37.6 MiB (3:45); the browser fetches it only on request. This is the approved on-demand asset, not an autoplaying page video.
+- `/#music-program` and `/yubiley/#music-program` use the published [musicians' showreel](https://media.89-22-227-133.sslip.io:8443/live-music-showreel.mp4), opened inline only after a click. The file is 37.6 MiB (3:45); the browser fetches it only on request. This is the approved on-demand asset, not an autoplaying page video.
 - Local posters: `public/images/wedding-live-music/showreel.avif` (105 KB) and `showreel.webp` (151 KB), 1200×843. Budget audit passed. Actual playback confirmed in the local in-app browser.
 
 ## Current Active Sources
@@ -52,12 +52,11 @@ The current files are already heavily compressed RF files. Do not re-encode agai
 ## VPS Media Host
 
 - 2026-12-31: `scripts/deploy-wedding-media-aeza.sh` serves an explicit list of
-  22 established files from the original Aeza copy. Caddy uses HTTPS on 8443
+  the wedding, materials and shared corporate video files from the primary Aeza copy. Caddy uses HTTPS on 8443
   and HTTP-01 on 80. The endpoint must return `206` with `Content-Range`,
   and the browser has to decode frames from it before switching URLs.
-- The four Jubilee case files use Boomstream.
-- The wedding and Jubilee music showreel still points to `open-blue`.
-  It needs recovery of that specific file.
+- Jubilee uses the same four Aeza files as the corporate site: `timur-on-stage.mp4`, `manner-of-communication.mp4`, `improvisation.mp4`, and `guest-interaction.mp4`.
+- The shared music showreel uses the primary Aeza on the wedding, Jubilee and corporate pages.
 - The following entries describe the prior incident setup and recovery sources.
 
 

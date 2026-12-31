@@ -1,3 +1,5 @@
+import { videoMediaBaseUrl } from '../../site/home-data';
+
 export const siteMeta = {
   title: 'Ведущий на юбилей в Москве — Тимур Громов',
   description:
@@ -39,10 +41,10 @@ export const hero = {
 };
 
 export const videos = [
-  { video: 'https://cdnv.boomstream.com/balancer/o3LLb1w5-SxJPiQup.mp4', cover: '/yubiley-assets/assets/photos/cover1.webp' },
-  { video: 'https://cdnv.boomstream.com/balancer/mutbwKHj-SxJPiQup.mp4', cover: '/yubiley-assets/assets/photos/cover2.webp' },
-  { video: 'https://cdnv.boomstream.com/balancer/x1xsDQws-SxJPiQup.mp4', cover: '/yubiley-assets/assets/photos/cover3.webp' },
-  { video: 'https://cdnv.boomstream.com/balancer/QCDV8bgf-EuQeQgfF.mp4', cover: '/yubiley-assets/assets/photos/cover4.webp' }
+  { video: `${videoMediaBaseUrl}/timur-on-stage.mp4`, cover: '/yubiley-assets/assets/photos/cover1.webp' },
+  { video: `${videoMediaBaseUrl}/manner-of-communication.mp4`, cover: '/yubiley-assets/assets/photos/cover2.webp' },
+  { video: `${videoMediaBaseUrl}/improvisation.mp4`, cover: '/yubiley-assets/assets/photos/cover3.webp' },
+  { video: `${videoMediaBaseUrl}/guest-interaction.mp4`, cover: '/yubiley-assets/assets/photos/cover4.webp' }
 ];
 
 export const benefits = [

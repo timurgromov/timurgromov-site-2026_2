@@ -1,9 +1,9 @@
 ---
 import '../styles/wedding-live-music.css';
 import { tildaCtaInner } from '../site/tilda-cta';
+import { musicShowreelUrl } from '../site/home-data';
 
 const base = import.meta.env.BASE_URL;
-const showreel = 'https://media.213-176-94-245.sslip.io/corporate-ground/live-music-showreel.mp4';
 const formats = [
   {
     label: 'Базовый состав',
@@ -39,7 +39,7 @@ const formats = [
           <p class="wedding-live-music__lead">Эффект живой группы без полного концертного состава</p>
           <p class="wedding-live-music__copy">Вокалисты исполняют знакомые песни под профессиональные аранжировки. Это позволяет обойтись компактным комплектом звука. Что понадобится на вашей площадке, обсудим вместе с составом.</p>
         </div>
-        <div class="wedding-live-music__showreel" data-wedding-music-showreel={showreel}>
+        <div class="wedding-live-music__showreel" data-wedding-music-showreel={musicShowreelUrl}>
           <div class="wedding-live-music__media" data-wedding-music-media>
             <picture>
               <source srcset={base + 'images/wedding-live-music/showreel.avif'} type="image/avif" />
@@ -55,7 +55,7 @@ const formats = [
           </div>
         </div>
         <p class="wedding-live-music__fallback" data-wedding-music-error hidden>
-          Видео не загрузилось. <a href={showreel} target="_blank" rel="noopener">Открыть ролик отдельно</a>
+          Видео не загрузилось. <a href={musicShowreelUrl} target="_blank" rel="noopener">Открыть ролик отдельно</a>
         </p>
       </div>
 
