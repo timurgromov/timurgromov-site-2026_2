@@ -1109,7 +1109,10 @@ const casePreviewVideoAssets = `<style>
       if (!video) return false;
       var src = video.dataset.casePreviewSrc || video.getAttribute('data-src');
       if (!src) return false;
-      if (video.getAttribute('src') !== src) {
+      var activeSource = video.getAttribute('src');
+      var usingBackup = video.dataset.mediaFallbackFor === src &&
+        activeSource === video.dataset.mediaFallbackUrl;
+      if (activeSource !== src && !usingBackup) {
         video.setAttribute('preload', 'metadata');
         video.setAttribute('src', src);
         video.load();
@@ -5892,7 +5895,10 @@ const standaloneShowreelPopupAssets = `<style>
         video.style.aspectRatio = '9 / 16';
         syncPopupLayout(video);
       }
-      if (video.getAttribute('src') !== item.src) {
+      var activeSource = video.getAttribute('src');
+      var usingBackup = video.dataset.mediaFallbackFor === item.src &&
+        activeSource === video.dataset.mediaFallbackUrl;
+      if (activeSource !== item.src && !usingBackup) {
         video.pause();
         video.setAttribute('src', item.src);
         if (shouldLoad) video.load();
@@ -6323,6 +6329,7 @@ if (afterWeddingMusic === undefined) {
 <!doctype html>
 <html lang="ru">
   <head>
+    <script src={basePath + "video-failover.js?v=1"} defer is:inline></script>
     <Fragment set:html={headHtml} />
     <title>{searchTitle}</title>
     <meta name="description" content={searchDescription} />

@@ -582,48 +582,31 @@ const headHtml = withBasePath(
     .concat(
       `<script>
         (function() {
-          const advicePopupSelector = '.t1093 .t-popup[data-tooltip-hook^="#popup:video-soveti-"]';
+          const videoRecordIds = ${JSON.stringify(Object.keys(materialsAdvicePopupVideoUrls))};
 
-          function playAdvicePopupVideo(attemptsLeft) {
-            const popup = document.querySelector(advicePopupSelector + '.t-popup_show');
-
-            if (!popup) {
-              return;
-            }
-
-            const video = popup.querySelector("video");
+          function playAdvicePopupVideo(recordId, attemptsLeft) {
+            const video = document.getElementById(recordId)?.querySelector("video");
 
             if (video) {
-              const playResult = video.play();
-
-              if (playResult && typeof playResult.catch === "function") {
-                playResult.catch(function() {
-                  return;
-                });
-              }
-
+              video.muted = true;
+              video.play().catch(function() {});
               return;
             }
 
             if (attemptsLeft > 0) {
               window.setTimeout(function() {
-                playAdvicePopupVideo(attemptsLeft - 1);
+                playAdvicePopupVideo(recordId, attemptsLeft - 1);
               }, 120);
             }
           }
 
-          function bindAdvicePopupPlayback() {
-            if (!document.body) {
-              document.addEventListener("DOMContentLoaded", bindAdvicePopupPlayback, { once: true });
-              return;
-            }
-
-            document.body.addEventListener("popupShowed", function() {
-              playAdvicePopupVideo(12);
-            });
-          }
-
-          bindAdvicePopupPlayback();
+          document.addEventListener("click", function(event) {
+            const opener = event.target.closest?.('a[href^="#popup:video-soveti-"]');
+            if (!opener) return;
+            const hook = opener.getAttribute("href");
+            const recordId = videoRecordIds[Number(hook.split("-").pop()) - 1];
+            if (recordId) playAdvicePopupVideo(recordId, 12);
+          }, true);
         })();
       </script>`,
     )
@@ -1730,6 +1713,7 @@ const bodyHtml = withBasePath(
 <!doctype html>
 <html lang="ru">
   <head>
+    <script src={basePath + "video-failover.js?v=1"} defer is:inline></script>
     <Fragment set:html={headHtml} />
   </head>
   <body class={bodyClass} style={bodyStyle} set:html={bodyHtml}></body>

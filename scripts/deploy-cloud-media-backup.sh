@@ -15,8 +15,9 @@ fi
 exec 8>>"$lock"
 flock -w 120 8
 cd "$source_dir"
-test "$(find . -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 27
-test "$(wc -l < SHA256SUMS)" -eq 27
+expected_files=$(wc -l < SHA256SUMS)
+test "$expected_files" -gt 0
+test "$(find . -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq "$expected_files"
 grep -Eqv '^[a-f0-9]{64}  [a-zA-Z0-9_.-]+\.mp4$' SHA256SUMS && exit 1
 sha256sum --strict -c SHA256SUMS
 install -d -m 755 "$service_dir/files"

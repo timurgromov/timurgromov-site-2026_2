@@ -8,6 +8,8 @@ Current public site: `https://timurgromov.ru/`
 
 GitHub Pages fallback: `https://timurgromov.github.io/timurgromov-site-2026_2/`
 
+[Резервная выдача с Cloud.ru и проверка переключения](cloud-media-backup.md).
+
 ## Wedding live music
 
 - `/#music-program` and `/yubiley/#music-program` use the published [musicians' showreel](https://media.89-22-227-133.sslip.io:8443/live-music-showreel.mp4), opened inline only after a click. The file is 37.6 MiB (3:45); the browser fetches it only on request. This is the approved on-demand asset, not an autoplaying page video.
