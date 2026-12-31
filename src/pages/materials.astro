@@ -12,6 +12,7 @@ import {
   expertCtaSource,
   telegramMeetingUrlFor,
   telegramPlanUrlFor,
+  videoMediaBaseUrl,
 } from "../site/home-data";
 import { yandexMetrikaHead } from "../site/metrika";
 
@@ -68,9 +69,8 @@ const bodyAttrs = bodyTagMatch[1];
 const bodyClass = bodyAttrs.match(/\bclass=(['"])(.*?)\1/i)?.[2];
 const bodyStyle = bodyAttrs.match(/\bstyle=(['"])(.*?)\1/i)?.[2];
 const allRecordsAttrs = allRecordsMatch[1];
-const mediaBackupBaseUrl = "https://media.213-176-94-245.sslip.io";
 const materialsWebinarVideoUrl =
-  `${mediaBackupBaseUrl}/materials_webinar_online_razbor_20260707_browser.mp4`;
+  `${videoMediaBaseUrl}/materials_webinar_online_razbor_20260707_browser.mp4`;
 const materialsWebinarPosterUrl = new URL(
   `${basePath}images/materials-poster.jpg`,
   "https://timurgromov.ru",
@@ -124,12 +124,12 @@ const materialsAdvicePopupRecordIds = [
   "rec893281054",
 ];
 const materialsAdvicePopupVideoUrls: Record<string, string> = {
-  rec893268655: `${mediaBackupBaseUrl}/materials_popup_1_20260617.mp4`,
-  rec893271232: `${mediaBackupBaseUrl}/materials_popup_2_20260617.mp4`,
-  rec893273581: `${mediaBackupBaseUrl}/materials_popup_3_20260617.mp4`,
-  rec893275240: `${mediaBackupBaseUrl}/materials_popup_4_20260617.mp4`,
-  rec893278048: `${mediaBackupBaseUrl}/materials_popup_5_20260617.mp4`,
-  rec893281054: `${mediaBackupBaseUrl}/materials_popup_6_20260617.mp4`,
+  rec893268655: `${videoMediaBaseUrl}/materials_popup_1_20260617.mp4`,
+  rec893271232: `${videoMediaBaseUrl}/materials_popup_2_20260617.mp4`,
+  rec893273581: `${videoMediaBaseUrl}/materials_popup_3_20260617.mp4`,
+  rec893275240: `${videoMediaBaseUrl}/materials_popup_4_20260617.mp4`,
+  rec893278048: `${videoMediaBaseUrl}/materials_popup_5_20260617.mp4`,
+  rec893281054: `${videoMediaBaseUrl}/materials_popup_6_20260617.mp4`,
 };
 const materialsFooterMenuIds = [
   "1738908769393",

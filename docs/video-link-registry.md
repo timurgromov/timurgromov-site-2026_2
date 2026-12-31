@@ -15,9 +15,9 @@ GitHub Pages fallback: `https://timurgromov.github.io/timurgromov-site-2026_2/`
 
 ## Current Active Sources
 
-The Hero uses two H.264 MP4 files without audio tracks, served with the site. Other listed videos are served from the isolated backup container on `open-blue`:
+The Hero uses two H.264 MP4 files without audio tracks, served with the site. The 22 wedding content files below are served from the isolated HTTPS container on the primary Aeza host `outstanding-blue`:
 
-`https://media.213-176-94-245.sslip.io`
+`https://media.89-22-227-133.sslip.io:8443`
 
 The current files are already heavily compressed RF files. Do not re-encode again "just to optimize". Only create new variants after a concrete visual/performance reason and Safari testing.
 
@@ -25,31 +25,41 @@ The current files are already heavily compressed RF files. Do not re-encode agai
 | --- | --- | --- |
 | Hero desktop | Site static asset | `https://timurgromov.ru/video/home-hero-desktop.mp4` |
 | Hero mobile | Site static asset | `https://timurgromov.ru/video/home-hero-mobile.mp4` |
-| Case preview: Komo | Backup VPS media | `https://media.213-176-94-245.sslip.io/demo_komoRF28.mp4` |
-| Case preview: Morozovka | Backup VPS media | `https://media.213-176-94-245.sslip.io/demo_morozRF28_576.mp4` |
-| Case preview: Toscana | Backup VPS media | `https://media.213-176-94-245.sslip.io/demo_toscanaRF28.mp4` |
-| Case preview: Nemchinovka / Kolizei | Backup VPS media | `https://media.213-176-94-245.sslip.io/demo_nemchRF28_576.mp4` |
-| Popup: showreel | Backup VPS media | `https://media.213-176-94-245.sslip.io/morozovkaRF24.mp4` |
-| Popup: Komo | Backup VPS media | `https://media.213-176-94-245.sslip.io/KomoRF26.mp4` |
-| Popup: Morozovka | Backup VPS media | `https://media.213-176-94-245.sslip.io/morozovkaRF24.mp4` |
-| Popup: Toscana | Backup VPS media | `https://media.213-176-94-245.sslip.io/ToscanaRF26.mp4` |
-| Popup: Nemchinovka / Kolizei | Backup VPS media | `https://media.213-176-94-245.sslip.io/NemchinovkaRF28.mp4` |
-| Review popup: Anton and Kristina | Backup VPS media | `https://media.213-176-94-245.sslip.io/review_anton_kristina_RF.mp4` |
-| Review popup: Temur and Yana | Backup VPS media | `https://media.213-176-94-245.sslip.io/review_temur_margo_RF.mp4` |
-| Review popup: Katya and Zhenya | Backup VPS media | `https://media.213-176-94-245.sslip.io/review_katya_zhenya_RF.mp4` |
-| Review popup: Anton and Leia | Backup VPS media | `https://media.213-176-94-245.sslip.io/review_russian_cuban_RF.mp4` |
-| Advice popup: wedding laughter | Backup VPS media | `https://media.213-176-94-245.sslip.io/tg26_advice_wedding_laughter_20260602.mp4` |
-| Advice popup: awkward toasts | Backup VPS media | `https://media.213-176-94-245.sslip.io/tg26_advice_awkward_toasts_20260602.mp4` |
-| Advice popup: wedding chaos | Backup VPS media | `https://media.213-176-94-245.sslip.io/tg26_advice_wedding_chaos_20260602.mp4` |
-| Materials webinar | Backup VPS media | `https://media.213-176-94-245.sslip.io/materials_webinar_online_razbor_20260707_browser.mp4` |
-| Materials popup 1: wedding budget plan | Backup VPS media | `https://media.213-176-94-245.sslip.io/materials_popup_1_20260617.mp4` |
-| Materials popup 2: guest fears | Backup VPS media | `https://media.213-176-94-245.sslip.io/materials_popup_2_20260617.mp4` |
-| Materials popup 3: host tasks | Backup VPS media | `https://media.213-176-94-245.sslip.io/materials_popup_3_20260617.mp4` |
-| Materials popup 4: restaurant choice | Backup VPS media | `https://media.213-176-94-245.sslip.io/materials_popup_4_20260617.mp4` |
-| Materials popup 5: 20 guests wedding | Backup VPS media | `https://media.213-176-94-245.sslip.io/materials_popup_5_20260617.mp4` |
-| Materials popup 6: international weddings | Backup VPS media | `https://media.213-176-94-245.sslip.io/materials_popup_6_20260617.mp4` |
+| Case preview: Komo | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/demo_komoRF28.mp4` |
+| Case preview: Morozovka | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/demo_morozRF28_576.mp4` |
+| Case preview: Toscana | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/demo_toscanaRF28.mp4` |
+| Case preview: Nemchinovka / Kolizei | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/demo_nemchRF28_576.mp4` |
+| Popup: showreel | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/morozovkaRF24.mp4` |
+| Popup: Komo | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/KomoRF26.mp4` |
+| Popup: Morozovka | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/morozovkaRF24.mp4` |
+| Popup: Toscana | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/ToscanaRF26.mp4` |
+| Popup: Nemchinovka / Kolizei | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/NemchinovkaRF28.mp4` |
+| Review popup: Anton and Kristina | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/review_anton_kristina_RF.mp4` |
+| Review popup: Temur and Yana | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/review_temur_margo_RF.mp4` |
+| Review popup: Katya and Zhenya | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/review_katya_zhenya_RF.mp4` |
+| Review popup: Anton and Leia | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/review_russian_cuban_RF.mp4` |
+| Advice popup: wedding laughter | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/tg26_advice_wedding_laughter_20260602.mp4` |
+| Advice popup: awkward toasts | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/tg26_advice_awkward_toasts_20260602.mp4` |
+| Advice popup: wedding chaos | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/tg26_advice_wedding_chaos_20260602.mp4` |
+| Materials webinar | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/materials_webinar_online_razbor_20260707_browser.mp4` |
+| Materials popup 1: wedding budget plan | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/materials_popup_1_20260617.mp4` |
+| Materials popup 2: guest fears | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/materials_popup_2_20260617.mp4` |
+| Materials popup 3: host tasks | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/materials_popup_3_20260617.mp4` |
+| Materials popup 4: restaurant choice | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/materials_popup_4_20260617.mp4` |
+| Materials popup 5: 20 guests wedding | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/materials_popup_5_20260617.mp4` |
+| Materials popup 6: international weddings | Primary Aeza media | `https://media.89-22-227-133.sslip.io:8443/materials_popup_6_20260617.mp4` |
 
 ## VPS Media Host
+
+- 2026-12-31: `scripts/deploy-wedding-media-aeza.sh` serves an explicit list of
+  22 established files from the original Aeza copy. Caddy uses HTTPS on 8443
+  and HTTP-01 on 80. The endpoint must return `206` with `Content-Range`,
+  and the browser has to decode frames from it before switching URLs.
+- The four Jubilee case files use Boomstream.
+- The wedding and Jubilee music showreel still points to `open-blue`.
+  It needs recovery of that specific file.
+- The following entries describe the prior incident setup and recovery sources.
+
 
 Temporary incident host (active from 2026-08-20):
 
