@@ -10,6 +10,14 @@ GitHub Pages fallback: `https://timurgromov.github.io/timurgromov-site-2026_2/`
 
 [Резервная выдача с Cloud.ru и проверка переключения](cloud-media-backup.md).
 
+## Wedding laughter · 2027-01-02
+
+The first advice popup (`#popup:video-sovet-1`) uses the colour-graded vertical edit of “Почему на моих свадьбах гости смеются?”. Keep the existing filename `tg26_advice_wedding_laughter_20260602.mp4` on both origins. The date in the URL is retained for compatibility.
+
+- [Aeza primary](https://media.89-22-227-133.sslip.io:8443/tg26_advice_wedding_laughter_20260602.mp4) and [Cloud.ru fallback](https://calcul.timurgromov.ru/site-media/tg26_advice_wedding_laughter_20260602.mp4) serve one on-demand MP4 each. Aeza uses two hard links to the same file. Keep the Cloud.ru SHA256SUMS entry in sync.
+- 18,843,417 bytes, 720 × 1280, 25 fps, 82.2 s, H.264/AAC, faststart. SHA-256 `d26c92761ecb9d67132991c0b7dd6a514ca165cec16c7caaeddea14c26340b2a`.
+- Check playback through the first advice popup, then block only this file on the primary in a fresh browser context to verify the fallback. Existing clients may cache the old asset for one hour.
+
 ## Wedding live music
 
 - `/#music-program` and `/yubiley/#music-program` use the published [musicians' showreel](https://media.89-22-227-133.sslip.io:8443/live-music-showreel.mp4), opened inline only after a click. The file is 37.6 MiB (3:45); the browser fetches it only on request. This is the approved on-demand asset, not an autoplaying page video.
